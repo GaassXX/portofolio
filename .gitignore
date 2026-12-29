@@ -30,8 +30,13 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (never commit secrets; keep .env.example template)
 .env*
+!.env.example
+
+# local private notes & credentials (never commit)
+*.local.md
+ADMIN_CREDENTIALS.local.md
 
 # vercel
 .vercel

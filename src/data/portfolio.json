@@ -1,0 +1,288 @@
+{
+  "profile": {
+    "id": "profile-local-01",
+    "name": "Rizqi Bagas Wicaksono",
+    "tagline": "Full Stack Developer | Informatics Student",
+    "bio": "Merancang dan membangun aplikasi web full-stack, sistem informasi terukur, serta aplikasi mobile modern menggunakan Laravel, Flutter, Python, dan Docker.",
+    "about_detail": "Berbasis di Jakarta dan menempuh studi Teknik Informatika di Universitas Esa Unggul. Fokus utama pengerjaan berada pada perancangan sistem informasi terstruktur, pemodelan basis data relasional (ERD), desain API yang konsisten, serta antarmuka web berperforma tinggi.\n\nSetiap proyek dikerjakan dari tahap analisis kebutuhan dan dekomposisi masalah, penyusunan diagram arsitektur (Flowchart, ERD, Use Case), hingga implementasi kode produksi dengan kontrol akses ketat dan skema deployment siap produksi.",
+    "photo_url": "/uploads/1797160952395-file_00000000277c8211858e73136e2b532a.png",
+    "cv_url": "/uploads/1798558538995-cv_ats_rizqi_bagas_wicaksono.pdf",
+    "email": "rizqibagaswicaksonoo@gmail.com",
+    "github": "https://github.com/GaassXX",
+    "linkedin": "https://www.linkedin.com/in/rizqi-bagas-wicaksono-054020453?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "whatsapp": "085899460802",
+    "instagram": "https://www.instagram.com/rizkybgass?gwpx=MWhjZjZhZGM0bmk1cQ==",
+    "location": "Tangerang, Indonesia",
+    "years_experience": 0,
+    "total_projects": 5,
+    "availability": "Available for work",
+    "skills": [
+      "Laravel",
+      "Flutter",
+      "Python",
+      "FastAPI",
+      "TypeScript",
+      "PHP",
+      "MySQL",
+      "PostgreSQL",
+      "Docker",
+      "Linux",
+      "Git",
+      "Networking"
+    ],
+    "skill_percentages": [
+      {
+        "name": "Laravel & Backend Architecture",
+        "percentage": 90
+      },
+      {
+        "name": "Flutter & Mobile Engineering",
+        "percentage": 85
+      },
+      {
+        "name": "MySQL & Relational Modeling",
+        "percentage": 88
+      },
+      {
+        "name": "Docker, Linux & Networking",
+        "percentage": 82
+      },
+      {
+        "name": "Python & Automation",
+        "percentage": 84
+      },
+      {
+        "name": "Jaringan Komputer",
+        "percentage": 92
+      }
+    ],
+    "updated_at": "2026-12-29T15:37:23.882Z"
+  },
+  "projects": [
+    {
+      "id": "proj-finchat-mobile",
+      "title": "FinChat — Smart Personal Finance & Receipt OCR App",
+      "slug": "finchat-smart-finance-mobile",
+      "description": "Aplikasi mobile pencatatan keuangan pribadi berbasis Flutter dan FastAPI yang memadukan manajemen multi-dompet, anggaran, tabungan, serta utang-piutang dengan asisten NLP dan pemindaian struk belanja maupun screenshot m-banking menggunakan OCR lokal berbasis ONNX Runtime.",
+      "problem_analysis": "Pencatatan pengeluaran manual di ponsel sering terhenti karena pengguna enggan mengetik nominal dan kategori berulang kali. Di sisi lain, layanan OCR cloud berbayar membebani biaya operasional, sedangkan menyematkan model ML langsung di aplikasi Android membuat ukuran APK membengkak dan lambat pada perangkat Android lawas.",
+      "solution": "Memisahkan beban inferensi OCR ke backend FastAPI menggunakan RapidOCR (ONNX Runtime CPU-only) yang diproses 100% di RAM tanpa menyimpan gambar ke disk, dilengkapi alur 2-step Draft-Confirm, deteksi dompet otomatis (tunai/QRIS/bank/e-wallet), serta row-level locking SQLAlchemy untuk menjaga konsistensi saldo.",
+      "features": [
+        "Scan struk kertas & screenshot m-banking/QRIS berbasis RapidOCR ONNX lokal (0,5–1 detik) dengan alur pratinjau Draft-Confirm",
+        "ChatBot FinChat NLP untuk pencatatan transaksi cepat lewat bahasa natural dan disambiguasi multi-nominal",
+        "Manajemen Multi-Dompet (Cash, Bank, E-Wallet) lengkap dengan transfer antar dompet, balance adjustment, dan arsip saldo",
+        "Modul Batas Anggaran (Budgets), Target Tabungan (Savings), serta Hutang & Piutang dengan kontrol anti-overpayment",
+        "Autentikasi aman dengan verifikasi Email OTP 6 digit, Google Sign-In OAuth 2.0, JWT blacklist, dan rate limiting",
+        "Analitik arus kas dan ekspor laporan keuangan langsung ke format PDF dan Excel (.xlsx)"
+      ],
+      "tech_stack": [
+        "Flutter",
+        "Dart",
+        "FastAPI",
+        "Python",
+        "MySQL",
+        "SQLite"
+      ],
+      "thumbnail_url": null,
+      "flowchart_url": null,
+      "erd_diagram_url": null,
+      "use_case_url": null,
+      "document_url": null,
+      "github_url": "https://github.com/GaassXX/Sistem-Pencatatan-Keuangan-Modern-Mobile",
+      "demo_url": null,
+      "status": "completed",
+      "progress": 100,
+      "is_final_project": false,
+      "is_featured": true,
+      "created_at": "2026-12-12T06:13:49.000Z"
+    },
+    {
+      "id": "proj-ppl-absensi-smk",
+      "title": "Sistem Absensi Digital Siswa SMK (QR Code & GPS)",
+      "slug": "ppl-absensi-smk",
+      "description": "Aplikasi web kehadiran siswa berbasis SvelteKit 3, TypeScript, dan PostgreSQL untuk SMK Putra Perdana Indonesia sebagai pengganti mesin fingerprint fisik, mendukung validasi QR Code dinamis dan radius lokasi GPS lintas 6 peran pengguna.",
+      "problem_analysis": "Mesin fingerprint konvensional di lingkungan sekolah sering menimbulkan antrean panjang saat jam masuk, rentan kendala perangkat keras, dan tidak menyediakan pemantauan kehadiran secara real-time bagi wali kelas, guru BK, maupun orang tua siswa.",
+      "solution": "Membangun arsitektur web full-stack menggunakan SvelteKit 3 (Svelte 5) dan Drizzle ORM di atas PostgreSQL 17 dalam container Docker, mengombinasikan sesi QR Code per kelas dengan verifikasi koordinat GPS, proteksi RBAC ketat di setiap endpoint, autentikasi Argon2 + Jose, serta pengujian end-to-end otomatis memakai Playwright.",
+      "features": [
+        "Sistem multi-role terisolasi untuk 6 peran: Admin (TU), Guru, Wali Kelas, Guru BK, Siswa, dan Orang Tua",
+        "Absensi masuk & pulang siswa dengan pemindaian QR Code (`html5-qrcode`) tervalidasi radius GPS sekolah",
+        "Pengajuan dan verifikasi izin/sakit daring beserta lampiran bukti dan mekanisme dispensasi oleh wali kelas",
+        "Dashboard pemantauan Guru BK untuk mendeteksi siswa perlu perhatian beserta catatan tindak lanjut",
+        "Ekspor rekap kehadiran ke Excel (`exceljs`), manajemen jadwal & kalender akademik, serta skrip backup database otomatis",
+        "Suite pengujian unit test (`node:test`) dan E2E Playwright pada database terisolasi"
+      ],
+      "tech_stack": [
+        "Svelte",
+        "TypeScript",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Docker"
+      ],
+      "thumbnail_url": null,
+      "flowchart_url": null,
+      "erd_diagram_url": null,
+      "use_case_url": null,
+      "document_url": null,
+      "github_url": "https://github.com/GaassXX/ppl-absensi-smk",
+      "demo_url": null,
+      "status": "completed",
+      "progress": 100,
+      "is_final_project": false,
+      "is_featured": true,
+      "created_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "proj-rsa-document-protector",
+      "title": "RSA Document Protector — Hybrid PDF Encryption Web App",
+      "slug": "rsa-document-protector",
+      "description": "Aplikasi web keamanan dokumen berbasis FastAPI dan Python Cryptography untuk mengenkripsi serta mendekripsi berkas PDF menggunakan skema kriptografi hibrida RSA-3072 OAEP/SHA-256 dan AES-256-GCM dalam format biner kustom `.rsapdf` (`RSAPDF02`).",
+      "problem_analysis": "Distribusi dokumen PDF sensitif tanpa enkripsi asimetris rentan disadap atau dimodifikasi pihak ketiga, sedangkan enkripsi RSA murni memiliki batas ukuran payload kecil sehingga tidak efisien untuk file PDF berukuran hingga 10 MB.",
+      "solution": "Mengimplementasikan Hybrid Encryption Engine (`crypto_engine.py`) yang membangkitkan kunci simetris AES-256 acak dan nonce 12-byte untuk mengenkripsi isi PDF dengan autentikasi header AAD (GCM), membungkus kunci AES memakai RSA-3072 OAEP/SHA-256, serta menyimpan audit log lokal di SQLite dengan verifikasi unit & API test `pytest`.",
+      "features": [
+        "Generator pasangan kunci RSA-3072 (`rsa_public.pem` dan `rsa_private.pem` PKCS#8 terenkripsi password minimal 8 karakter)",
+        "Enkripsi dokumen PDF hingga 10 MB dengan validasi signature `%PDF-` ke format biner `.rsapdf` (`RSAPDF02`)",
+        "Dekripsi terverifikasi dengan tag autentikasi AES-256-GCM yang otomatis menolak file apabila ciphertext diubah 1 bit pun",
+        "Riwayat aktivitas hingga 100 operasi terakhir dan ringkasan statistik tersimpan lokal pada SQLite (`history.db`)",
+        "REST API terdokumentasi otomatis melalui Swagger UI (`/docs`) lengkap dengan pengujian integrasi `pytest` dan `httpx`"
+      ],
+      "tech_stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "thumbnail_url": null,
+      "flowchart_url": null,
+      "erd_diagram_url": null,
+      "use_case_url": null,
+      "document_url": null,
+      "github_url": "https://github.com/GaassXX/RSA-DOCUMENT-PROTECTOR",
+      "demo_url": null,
+      "status": "completed",
+      "progress": 100,
+      "is_final_project": false,
+      "is_featured": true,
+      "created_at": "2026-12-08T11:25:41.000Z"
+    },
+    {
+      "id": "proj-dompetkuu-2026",
+      "title": "DompetKuu — Sistem Manajemen Keuangan Keluarga Multi-Role",
+      "slug": "dompetkuu-2026",
+      "description": "Proyek Akhir Pemrograman Web berbasis Laravel 12 dan Filament v3 untuk pengelolaan keuangan keluarga dan personal dengan 3 panel terpisah (Admin, Parent, Child), alur persetujuan pengeluaran, audit trail, serta deployment berbasis Docker + Nginx + MariaDB.",
+      "problem_analysis": "Pengelolaan anggaran rumah tangga antara orang tua dan anggota keluarga sering tidak transparan karena belum tersedianya sistem pencatatan terpusat yang memisahkan hak akses, persetujuan pengeluaran, dan permintaan koreksi transaksi secara terstruktur.",
+      "solution": "Merancang aplikasi multi-panel Laravel 12 + Filament v3 dengan relasi akun hierarkis (`parent_id`), antrean Approval Workflow untuk transaksi Child (serta auto-approved pada Personal Mode), otorisasi RBAC Filament Shield, notifikasi database real-time, dan containerisasi penuh memakai Docker Compose, Nginx SSL, dan MariaDB 10.11.",
+      "features": [
+        "3 Panel Filament terpisah (Admin, Parent, Child) plus Personal Mode otomatis tanpa approval",
+        "Alur Approval Queue dan Transaction Requests (permintaan edit/hapus transaksi yang sudah disetujui) antara Child dan Parent",
+        "Manajemen Pemasukan, Pengeluaran, Batas Anggaran mingguan/bulanan, serta Target Tabungan dengan riwayat setoran",
+        "Autentikasi email/password dan Google OAuth (Laravel Socialite) serta REST API berbasis Laravel Sanctum",
+        "Activity Log & Audit Trail menyeluruh (`spatie/laravel-activitylog`) dengan RBAC Filament Shield",
+        "Laporan grafik Chart.js dan ekspor dokumen keuangan ke format PDF (`laravel-dompdf`) dan Excel (`maatwebsite/excel`)"
+      ],
+      "tech_stack": [
+        "Laravel",
+        "PHP",
+        "MariaDB",
+        "Tailwind CSS",
+        "Docker",
+        "Nginx"
+      ],
+      "thumbnail_url": null,
+      "flowchart_url": null,
+      "erd_diagram_url": null,
+      "use_case_url": null,
+      "document_url": null,
+      "github_url": "https://github.com/GaassXX/dompetkuu-2026",
+      "demo_url": null,
+      "status": "completed",
+      "progress": 100,
+      "is_final_project": true,
+      "is_featured": false,
+      "created_at": "2026-11-17T13:27:58.000Z"
+    },
+    {
+      "id": "proj-akhir-pbo-bzstore",
+      "title": "BZStore — Aplikasi Kasir & Inventaris Desktop (Java Swing OOP)",
+      "slug": "bzstore-pos-desktop-pbo",
+      "description": "Proyek Akhir Pemrograman Berorientasi Objek berupa aplikasi desktop Point-of-Sale (POS) dan manajemen stok toko berbasis Java Swing dengan penerapan enkapsulasi, pewarisan kelas, validasi stok real-time, serta exception handling.",
+      "problem_analysis": "Pencatatan transaksi ritel sederhana secara manual rawan kesalahan perhitungan subtotal, diskon, dan ketidaksinkronan jumlah stok produk ketika item ditambahkan atau dibatalkan dari keranjang belanja.",
+      "solution": "Memisahkan logika domain dan antarmuka ke dalam paket `model` (`Admin`, `Pembeli`, `Barang`) dan `view` (`TokoUI`) menggunakan Java Swing, menerapkan pewarisan `Pembeli extends Admin`, proteksi integritas stok melalui `IllegalArgumentException`, serta sinkronisasi tabel produk dan keranjang secara instan.",
+      "features": [
+        "Pemodelan OOP terstruktur dengan pewarisan (`Pembeli extends Admin`), method overriding, dan enkapsulasi data `Barang`",
+        "Antarmuka desktop Java Swing (`TokoUI`) menampilkan katalog produk dengan stok real-time dan tabel keranjang belanja",
+        "Validasi input jumlah dan ketersediaan stok ketat dengan exception handling (`IllegalArgumentException`)",
+        "Pemulihan stok otomatis ke katalog saat item dihapus dari keranjang belanja",
+        "Perhitungan total belanja, diskon otomatis 2% untuk transaksi >= Rp 100.000, dan fitur cetak struk transaksi"
+      ],
+      "tech_stack": [
+        "Java"
+      ],
+      "thumbnail_url": null,
+      "flowchart_url": null,
+      "erd_diagram_url": null,
+      "use_case_url": null,
+      "document_url": null,
+      "github_url": "https://github.com/GaassXX/ProjectAkhirPBO",
+      "demo_url": null,
+      "status": "completed",
+      "progress": 100,
+      "is_final_project": true,
+      "is_featured": false,
+      "created_at": "2026-01-19T08:23:53.000Z"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-001",
+      "title": "S1 Teknik Informatika (Semester 5 · IPK 3,67)",
+      "company": "Universitas Esa Unggul — Tangerang",
+      "period": "2024 — Sekarang",
+      "category": "academic",
+      "description": "Menempuh studi S1 Teknik Informatika semester 5 dengan IPK 3,67. Fokus mendalami Basis Data, Jaringan Komputer, Pemrograman Web, dan Pengembangan Perangkat Lunak.",
+      "sort_order": 1,
+      "created_at": "2024-09-01T00:00:00.000Z"
+    },
+    {
+      "id": "exp-002",
+      "title": "Juara 1 Project Festival PAS (RPL, PBO, Basis Data)",
+      "company": "Universitas Esa Unggul",
+      "period": "Januari 2026",
+      "category": "academic",
+      "description": "Anggota tim peraih Juara 1 pada ajang Project Festival Penilaian Akhir Semester (PAS) terintegrasi mata kuliah Rekayasa Perangkat Lunak (RPL), Pemrograman Berorientasi Objek (PBO), dan Basis Data.",
+      "sort_order": 2,
+      "created_at": "2026-01-25T00:00:00.000Z"
+    },
+    {
+      "id": "exp-003",
+      "title": "Sertifikasi Kompetensi Keahlian TKJ — Keamanan Jaringan WAN",
+      "company": "SMK Avicena Rajeg & CV Fadhil Teknologi Sejahtera",
+      "period": "Maret 2024",
+      "category": "academic",
+      "description": "Meraih Sertifikat Kompetensi Keahlian Teknik Komputer dan Jaringan (TKJ) pada skema Troubleshooting Keamanan Jaringan pada Jaringan WAN bersama penguji eksternal CV Fadhil Teknologi Sejahtera dengan predikat Kompeten.",
+      "sort_order": 3,
+      "created_at": "2024-03-15T00:00:00.000Z"
+    },
+    {
+      "id": "exp-004",
+      "title": "Peserta Praktik Kerja Lapangan (PKL) — Bagian Produksi",
+      "company": "PT Garuda Metalindo Tbk",
+      "period": "Nov 2022 — Feb 2023",
+      "category": "work",
+      "description": "Menjalankan mesin trimming serta menimbang dan mencatat hasil produksi untuk laporan output harian, ditempatkan di bagian rolling dan membantu proses oil dryer, melakukan sortir serta pengecekan kualitas (QC) produk layak dan cacat, serta bekerja sesuai SOP, target produksi, dan standar K3 (Sertifikat Praktik Kerja Industri Februari 2023 dengan predikat Baik).",
+      "sort_order": 4,
+      "created_at": "2023-02-28T00:00:00.000Z"
+    },
+    {
+      "id": "exp-005",
+      "title": "Teknik Komputer dan Jaringan (TKJ)",
+      "company": "SMK Avicena Rajeg — Kab. Tangerang",
+      "period": "2021 — 2024",
+      "category": "academic",
+      "description": "Menyelesaikan pendidikan menengah kejuruan jurusan Teknik Komputer dan Jaringan (TKJ) dengan fokus pada instalasi jaringan, administrasi sistem, serta troubleshooting perangkat keras dan jaringan WAN/LAN.",
+      "sort_order": 5,
+      "created_at": "2024-05-01T00:00:00.000Z"
+    }
+  ],
+  "contacts": []
+}
