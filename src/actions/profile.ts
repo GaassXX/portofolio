@@ -76,7 +76,7 @@ export async function updateProfileAction(
     linkedin: payload.linkedin?.trim() || null,
     whatsapp: payload.whatsapp?.trim() || null,
     instagram: payload.instagram?.trim() || null,
-    location: payload.location.trim() || "Jakarta, Indonesia",
+    location: payload.location.trim() || "Tangerang, Indonesia",
     years_experience: Math.max(
       0,
       Math.round(Number(payload.years_experience) || 0)

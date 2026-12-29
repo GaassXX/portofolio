@@ -385,9 +385,9 @@ export type UITranslations = (typeof UI_TRANSLATIONS)[Locale];
 
 const PROFILE_CONTENT_EN = {
   tagline: "Full Stack Developer | Informatics Student",
-  bio: "Designing and building full-stack web applications, scalable information systems, and modern mobile apps using Laravel, Flutter, Python, and Docker.",
+  bio: "Informatics Engineering student experienced in building full-stack web apps, modern mobile applications, REST APIs, relational databases, and computer networks using Laravel, Flutter, Python, and Docker.",
   about_detail:
-    "Based in Jakarta and pursuing a degree in Informatics Engineering at Universitas Esa Unggul. Primarily focused on structured information system design, relational database modeling (ERD), consistent API architecture, and high-performance web interfaces.\n\nEvery project is crafted from requirements analysis and problem decomposition, architectural diagramming (Flowchart, ERD, Use Case), to production code implementation with strict access control and production-ready deployment workflows.",
+    "Based in Tangerang Regency, Banten, I am a 5th-semester Informatics Engineering undergraduate at Universitas Esa Unggul (3.67 GPA) with a vocational background in Computer and Network Engineering (TKJ) and a Competency Certificate in WAN Network Security Troubleshooting.\n\nIn software development, I build end-to-end systems covering problem analysis, relational database modeling (ERD across MySQL, PostgreSQL, and MariaDB), REST API architecture and multi-role access control (RBAC), to production web and mobile interfaces using Laravel 12, Filament v3, Flutter, FastAPI, SvelteKit, Docker Compose, and GitHub Actions CI/CD—including winning 1st Place at the Universitas Esa Unggul PAS Project Festival (January 2026).\n\nMy industrial internship (PKL) at PT Garuda Metalindo Tbk instilled strong discipline in following SOPs, attention to detail in Quality Control (QC), teamwork, and meeting production targets. I am actively open to internship and project opportunities across Web Development, Software Engineering, IT Support, and Computer Networking.",
   availability: "Available for work",
   skillPercentages: {
     "Laravel & Backend Architecture": "Laravel & Backend Architecture",
