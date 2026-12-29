@@ -57,7 +57,8 @@ export function formatWhatsAppUrl(whatsapp: string | null): string | null {
   }
   const digits = whatsapp.replace(/[^\d]/g, "");
   if (!digits) return null;
-  return `https://wa.me/${digits}`;
+  const normalized = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
+  return `https://wa.me/${normalized}`;
 }
 
 export function getGoogleMapsUrl(location: string): string {

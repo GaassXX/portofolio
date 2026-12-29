@@ -1,5 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import bundledPortfolio from "@/data/portfolio.json";
+import { isLocalAdminAllowed } from "@/lib/admin-guard";
 import type {
   ContactMessage,
   Experience,
@@ -21,16 +23,25 @@ export const PORTFOLIO_JSON_PATH = path.join(
   "portfolio.json"
 );
 
-export async function readPortfolioStore(): Promise<PortfolioStore> {
-  const raw = await fs.readFile(PORTFOLIO_JSON_PATH, "utf-8");
-  const parsed = JSON.parse(raw) as Partial<PortfolioStore>;
-
+function normalizeStore(parsed: Partial<PortfolioStore>): PortfolioStore {
   return {
     profile: parsed.profile as Profile,
     projects: Array.isArray(parsed.projects) ? parsed.projects : [],
     experiences: Array.isArray(parsed.experiences) ? parsed.experiences : [],
     contacts: Array.isArray(parsed.contacts) ? parsed.contacts : [],
   };
+}
+
+export async function readPortfolioStore(): Promise<PortfolioStore> {
+  // On Vercel / production, read directly from the statically imported JSON module
+  // so every change to portfolio.json updates the bundle hash and busts Vercel's cache automatically.
+  if (!isLocalAdminAllowed()) {
+    return normalizeStore(bundledPortfolio as unknown as Partial<PortfolioStore>);
+  }
+
+  const raw = await fs.readFile(PORTFOLIO_JSON_PATH, "utf-8");
+  const parsed = JSON.parse(raw) as Partial<PortfolioStore>;
+  return normalizeStore(parsed);
 }
 
 export async function writePortfolioStore(
