@@ -7,7 +7,7 @@ import type {
 
 export type Locale = "en" | "id";
 
-export const DEFAULT_LOCALE: Locale = "en";
+export const DEFAULT_LOCALE: Locale = "id";
 export const LOCALE_STORAGE_KEY = "portfolio-locale";
 
 export const UI_TRANSLATIONS = {

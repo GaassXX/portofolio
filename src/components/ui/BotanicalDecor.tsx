@@ -254,7 +254,7 @@ const FLOATING_LEAVES: Array<{
   animClass: string;
   delay: string;
   duration: string;
-  blurClass?: string;
+  opacityClass?: string;
 }> = [
   {
     id: "fl-1",
@@ -263,7 +263,7 @@ const FLOATING_LEAVES: Array<{
     animClass: "animate-leaf-drift-a",
     delay: "-1.5s",
     duration: "14.5s",
-    blurClass: "blur-[0.6px]",
+    opacityClass: "opacity-65",
   },
   {
     id: "fl-2",
@@ -272,6 +272,7 @@ const FLOATING_LEAVES: Array<{
     animClass: "animate-leaf-drift-b",
     delay: "-7.2s",
     duration: "17.5s",
+    opacityClass: "opacity-85",
   },
   {
     id: "fl-3",
@@ -280,7 +281,7 @@ const FLOATING_LEAVES: Array<{
     animClass: "animate-leaf-drift-a",
     delay: "-4.5s",
     duration: "16s",
-    blurClass: "blur-[1px]",
+    opacityClass: "opacity-55",
   },
   {
     id: "fl-4",
@@ -289,6 +290,7 @@ const FLOATING_LEAVES: Array<{
     animClass: "animate-leaf-drift-b",
     delay: "-11.2s",
     duration: "19s",
+    opacityClass: "opacity-80",
   },
   {
     id: "fl-5",
@@ -297,6 +299,7 @@ const FLOATING_LEAVES: Array<{
     animClass: "animate-leaf-drift-a",
     delay: "-8.4s",
     duration: "15.5s",
+    opacityClass: "opacity-85",
   },
   {
     id: "fl-6",
@@ -305,7 +308,7 @@ const FLOATING_LEAVES: Array<{
     animClass: "animate-leaf-drift-b",
     delay: "-2.8s",
     duration: "15s",
-    blurClass: "blur-[0.8px]",
+    opacityClass: "opacity-60",
   },
   {
     id: "fl-7",
@@ -314,6 +317,7 @@ const FLOATING_LEAVES: Array<{
     animClass: "animate-leaf-drift-a",
     delay: "-12.6s",
     duration: "17s",
+    opacityClass: "opacity-80",
   },
   {
     id: "fl-8",
@@ -322,7 +326,7 @@ const FLOATING_LEAVES: Array<{
     animClass: "animate-leaf-drift-b",
     delay: "-5.8s",
     duration: "16.5s",
-    blurClass: "blur-[0.5px]",
+    opacityClass: "opacity-70",
   },
 ];
 
@@ -437,7 +441,7 @@ export function FloatingForestLeaves() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-20 overflow-hidden select-none"
+      className="pointer-events-none fixed inset-0 z-20 overflow-hidden select-none [contain:strict]"
     >
       {FLOATING_LEAVES.map((leaf) => (
         <div
@@ -447,14 +451,15 @@ export function FloatingForestLeaves() {
             animationDelay: leaf.delay,
             animationDuration: leaf.duration,
           }}
-          className={cn("absolute top-0", leaf.animClass, leaf.blurClass)}
+          className={cn(
+            "absolute top-0 transform-gpu",
+            leaf.animClass,
+            leaf.opacityClass
+          )}
         >
           <FloatingLeafParticleSvg
             idSuffix={leaf.id}
-            className={cn(
-              "drop-shadow-[0_0_8px_rgba(74,222,128,0.35)]",
-              leaf.sizeClass
-            )}
+            className={leaf.sizeClass}
           />
         </div>
       ))}

@@ -132,22 +132,10 @@ export function HeroSection({ profile: rawProfile }: { profile: Profile }) {
         });
     });
 
-    // Desktop (>= 1024px): photo is visible above the fold alongside intro & about,
-    // enters smoothly from (opacity 0, scale 0.9, y 40) -> (opacity 1, scale 1, y 0),
-    // and reversibly shrinks/rises/fades out (opacity 0, scale 0.92, y -30) on scroll down.
+    // Desktop (>= 1024px): photo & fern leaves are already above the fold — keep visible from
+    // frame 0 (no opacity: 0 hydration blink!) and reversibly shrink/rise/fade out on scroll down.
     mm.add("(min-width: 1024px)", () => {
-      gsap.fromTo(
-        entranceEl,
-        { opacity: 0, scale: 0.9, y: 40 },
-        {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          duration: 0.88,
-          delay: 0.1,
-          ease: "power3.out",
-        }
-      );
+      gsap.set(entranceEl, { clearProps: "transform,opacity" });
 
       gsap.fromTo(
         stageEl,
@@ -161,7 +149,7 @@ export function HeroSection({ profile: rawProfile }: { profile: Profile }) {
             trigger: triggerEl,
             start: "top 80px",
             end: "bottom 14%",
-            scrub: true,
+            scrub: 0.5,
           },
         }
       );

@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-[#081710] text-[#F4FBF7] font-sans antialiased selection:bg-[#10B981]/35 selection:text-white">
