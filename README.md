@@ -46,8 +46,8 @@ Portofolio web pribadi bertema **Biophilic Nature** (*Deep Forest Moss Green*) u
 
 ### 1. Clone repositori & install dependensi
 ```bash
-git clone https://github.com/GaassXX/rizqi-bagas-wicaksonoo.git
-cd rizqi-bagas-wicaksonoo
+git clone https://github.com/GaassXX/portofolio.git
+cd portofolio
 npm install
 ```
 

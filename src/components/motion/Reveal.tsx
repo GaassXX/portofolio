@@ -635,7 +635,11 @@ function GlowingVineLeaf({
 }) {
   return (
     <g transform={`translate(${ax.toFixed(1)} ${ay.toFixed(1)})`}>
-      <g data-vine-leaf data-leaf-y={Math.round(yTrigger)}>
+      <g
+        data-vine-leaf
+        data-leaf-y={Math.round(yTrigger)}
+        className="transform-gpu"
+      >
         <g transform={`rotate(${angleDeg}) scale(${scale})`}>
           {/* Curved Petiole */}
           <path
@@ -643,6 +647,7 @@ function GlowingVineLeaf({
             stroke="#4ADE80"
             strokeWidth="1.4"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
           />
           {/* Lush Glowing Pointed Leaf Blade */}
           <path
@@ -671,26 +676,23 @@ function VineSparkleDot({
   y,
   r,
   op,
-  glowFilterId,
 }: {
   x: number;
   y: number;
   r: number;
   op: number;
-  glowFilterId: string;
 }) {
   return (
     <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
-      <circle
+      <g
         data-vine-sparkle
         data-sparkle-y={Math.round(y)}
         data-target-opacity={String(op)}
-        cx="0"
-        cy="0"
-        r={r}
-        fill="#DCFCE7"
-        filter={`url(#${glowFilterId})`}
-      />
+        className="transform-gpu"
+      >
+        <circle cx="0" cy="0" r={+(r * 2.1).toFixed(1)} fill="#4ADE80" fillOpacity="0.2" />
+        <circle cx="0" cy="0" r={r} fill="#DCFCE7" />
+      </g>
     </g>
   );
 }
@@ -711,13 +713,13 @@ export function TimelineProgressLine({
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mainVineRef = useRef<SVGPathElement | null>(null);
-  const growthTipRef = useRef<SVGCircleElement | null>(null);
+  const mainVineGlowRef = useRef<SVGPathElement | null>(null);
+  const growthTipRef = useRef<SVGGElement | null>(null);
 
   const rawId = useId();
   const safeUid = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
   const stemGradId = `lush-vine-stem-${safeUid}`;
   const leafGradId = `lush-vine-leaf-${safeUid}`;
-  const glowFilterId = `lush-vine-glow-${safeUid}`;
 
   const [geo, setGeo] = useState<VineGeometry>(() =>
     buildLushVineGeometry(680, [40, 228, 416, 604])
@@ -774,6 +776,7 @@ export function TimelineProgressLine({
   useEffect(() => {
     const container = containerRef.current;
     const mainVine = mainVineRef.current;
+    const mainVineGlow = mainVineGlowRef.current;
     const growthTip = growthTipRef.current;
     if (!container || !mainVine) return;
 
@@ -785,7 +788,7 @@ export function TimelineProgressLine({
       container.querySelectorAll<SVGGElement>("[data-vine-leaf]")
     );
     const sparkles = Array.from(
-      container.querySelectorAll<SVGCircleElement>("[data-vine-sparkle]")
+      container.querySelectorAll<SVGGElement>("[data-vine-sparkle]")
     );
     const nodes = Array.from(
       container.querySelectorAll<HTMLElement>("[data-vine-node]")
@@ -794,6 +797,10 @@ export function TimelineProgressLine({
     if (isExplicitMotionDisabled()) {
       mainVine.style.strokeDasharray = "none";
       mainVine.style.strokeDashoffset = "0";
+      if (mainVineGlow) {
+        mainVineGlow.style.strokeDasharray = "none";
+        mainVineGlow.style.strokeDashoffset = "0";
+      }
       tendrilPaths.forEach((p) => {
         p.style.strokeDasharray = "none";
         p.style.strokeDashoffset = "0";
@@ -820,22 +827,38 @@ export function TimelineProgressLine({
     const yToProgress = (y: number) =>
       Math.max(0, Math.min(0.92, (y - firstNodeY) / totalVerticalSpan));
 
+    // Pre-sample 64 points along the main vine once (zero SVG geometry reads during scroll!)
+    const SAMPLE_COUNT = 64;
+    const sampledPoints: Array<{ x: number; y: number }> = [];
+    if (growthTip) {
+      for (let i = 0; i <= SAMPLE_COUNT; i += 1) {
+        const pt = mainVine.getPointAtLength((i / SAMPLE_COUNT) * mainLen);
+        sampledPoints.push({ x: pt.x, y: pt.y });
+      }
+    }
+
     const ctx = gsap.context(() => {
       gsap.set(mainVine, {
         strokeDasharray: mainLen,
         strokeDashoffset: mainLen,
       });
+      if (mainVineGlow) {
+        gsap.set(mainVineGlow, {
+          strokeDasharray: mainLen,
+          strokeDashoffset: mainLen,
+        });
+      }
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: container,
           start: "top 85%",
           end: "bottom 58%",
-          scrub: 0.45,
+          scrub: 0.6,
         },
       });
 
-      // 1. Draw the lush main glowing S-curve vine
+      // 1. Draw the lush main S-curve vine + lightweight duplicate glow path
       tl.to(
         mainVine,
         {
@@ -846,10 +869,26 @@ export function TimelineProgressLine({
         0
       );
 
-      // Optional luminous tip following the vine path length via onUpdate
-      if (growthTip) {
+      if (mainVineGlow) {
+        tl.to(
+          mainVineGlow,
+          {
+            strokeDashoffset: 0,
+            ease: "none",
+            duration: 1,
+          },
+          0
+        );
+      }
+
+      // GPU-accelerated growth tip orb using pre-sampled lookup table (zero layout/SVG reads on scroll)
+      if (growthTip && sampledPoints.length > 0) {
         const tipProxy = { progress: 0 };
-        gsap.set(growthTip, { opacity: 0 });
+        gsap.set(growthTip, {
+          x: sampledPoints[0].x,
+          y: sampledPoints[0].y,
+          opacity: 0,
+        });
         tl.to(
           tipProxy,
           {
@@ -857,11 +896,17 @@ export function TimelineProgressLine({
             ease: "none",
             duration: 1,
             onUpdate: () => {
-              const pt = mainVine.getPointAtLength(tipProxy.progress * mainLen);
-              growthTip.setAttribute("cx", pt.x.toFixed(1));
-              growthTip.setAttribute("cy", pt.y.toFixed(1));
+              const fIdx = tipProxy.progress * SAMPLE_COUNT;
+              const i0 = Math.min(SAMPLE_COUNT, Math.floor(fIdx));
+              const i1 = Math.min(SAMPLE_COUNT, i0 + 1);
+              const frac = fIdx - i0;
+              const p0 = sampledPoints[i0];
+              const p1 = sampledPoints[i1];
+              const x = p0.x + (p1.x - p0.x) * frac;
+              const y = p0.y + (p1.y - p0.y) * frac;
               const vis =
                 tipProxy.progress > 0.01 && tipProxy.progress < 0.98 ? 1 : 0;
+              growthTip.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
               growthTip.style.opacity = String(vis);
             },
           },
@@ -1018,20 +1063,6 @@ export function TimelineProgressLine({
             <stop offset="50%" stopColor="#34D399" />
             <stop offset="100%" stopColor="#059669" />
           </linearGradient>
-
-          <filter
-            id={glowFilterId}
-            x="-60%"
-            y="-10%"
-            width="220%"
-            height="120%"
-          >
-            <feGaussianBlur stdDeviation="2.4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
         {/* Faint Background Vine Guide */}
@@ -1041,9 +1072,23 @@ export function TimelineProgressLine({
           strokeWidth="2"
           strokeLinecap="round"
           fill="none"
+          vectorEffect="non-scaling-stroke"
         />
 
-        {/* Scroll-Drawn Lush Glowing Main S-Curve Vine Stem */}
+        {/* Lightweight Duplicate Glow Path (replaces expensive feGaussianBlur / drop-shadow) */}
+        <path
+          ref={mainVineGlowRef}
+          d={geo.mainPath}
+          stroke="#34D399"
+          strokeWidth="7.5"
+          opacity="0.2"
+          strokeLinecap="round"
+          fill="none"
+          vectorEffect="non-scaling-stroke"
+          style={{ willChange: "stroke-dashoffset" }}
+        />
+
+        {/* Scroll-Drawn Main S-Curve Vine Stem */}
         <path
           ref={mainVineRef}
           d={geo.mainPath}
@@ -1051,7 +1096,8 @@ export function TimelineProgressLine({
           strokeWidth="2.8"
           strokeLinecap="round"
           fill="none"
-          filter={`url(#${glowFilterId})`}
+          vectorEffect="non-scaling-stroke"
+          style={{ willChange: "stroke-dashoffset" }}
         />
 
         {/* Lush Leaves, Compound Sprigs, Curly Spiral Tendrils & Firefly Spores per Span */}
@@ -1076,12 +1122,16 @@ export function TimelineProgressLine({
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   fill="none"
-                  filter={`url(#${glowFilterId})`}
+                  vectorEffect="non-scaling-stroke"
                 />
 
                 {/* Compound 6-Leaflet Fern Sprig Branching Top-Left */}
                 <g transform={`translate(${(span.midX + 8).toFixed(1)} ${(y25 + 16).toFixed(1)})`}>
-                  <g data-vine-leaf data-leaf-y={Math.round(y25)}>
+                  <g
+                    data-vine-leaf
+                    data-leaf-y={Math.round(y25)}
+                    className="transform-gpu"
+                  >
                     <path
                       d="M 0 0 Q -12 -14 -26 -28"
                       stroke="#4ADE80"
@@ -1161,7 +1211,6 @@ export function TimelineProgressLine({
                     y={sp.y}
                     r={sp.r}
                     op={sp.op}
-                    glowFilterId={glowFilterId}
                   />
                 ))}
               </g>
@@ -1180,7 +1229,7 @@ export function TimelineProgressLine({
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 fill="none"
-                filter={`url(#${glowFilterId})`}
+                vectorEffect="non-scaling-stroke"
               />
 
               {/* Outer Left Spiral Curl Tendril */}
@@ -1192,12 +1241,16 @@ export function TimelineProgressLine({
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 fill="none"
-                filter={`url(#${glowFilterId})`}
+                vectorEffect="non-scaling-stroke"
               />
 
               {/* Tiny 3-Bud Crown Above Right Spiral */}
               <g transform={`translate(${(span.midX + 24).toFixed(1)} ${(y56 - 15).toFixed(1)})`}>
-                <g data-vine-leaf data-leaf-y={Math.round(y42 + 6)}>
+                <g
+                  data-vine-leaf
+                  data-leaf-y={Math.round(y42 + 6)}
+                  className="transform-gpu"
+                >
                   <ellipse
                     cx="-6"
                     cy="-1"
@@ -1282,7 +1335,6 @@ export function TimelineProgressLine({
                   y={sp.y}
                   r={sp.r}
                   op={sp.op}
-                  glowFilterId={glowFilterId}
                 />
               ))}
             </g>
@@ -1299,7 +1351,7 @@ export function TimelineProgressLine({
             strokeWidth="2"
             strokeLinecap="round"
             fill="none"
-            filter={`url(#${glowFilterId})`}
+            vectorEffect="non-scaling-stroke"
           />
           <GlowingVineLeaf
             ax={48}
@@ -1345,20 +1397,15 @@ export function TimelineProgressLine({
               y={sp.y}
               r={sp.r}
               op={sp.op}
-              glowFilterId={glowFilterId}
             />
           ))}
         </g>
 
-        {/* Luminous Emerald Growth Tip Orb Traveling Along the S-Curve */}
-        <circle
-          ref={growthTipRef}
-          cx={VINE_NODE_X}
-          cy="40"
-          r="3.6"
-          fill="#DCFCE7"
-          filter={`url(#${glowFilterId})`}
-        />
+        {/* Lightweight GPU Growth Tip Orb Traveling Along the S-Curve (no feGaussianBlur) */}
+        <g ref={growthTipRef} className="transform-gpu">
+          <circle cx="0" cy="0" r="7" fill="#34D399" fillOpacity="0.22" />
+          <circle cx="0" cy="0" r="3.2" fill="#DCFCE7" />
+        </g>
       </svg>
       {children}
     </div>

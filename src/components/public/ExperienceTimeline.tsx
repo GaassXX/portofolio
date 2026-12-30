@@ -22,13 +22,13 @@ export function VineNodeMarker({ category }: { category: ExperienceCategory }) {
         {/* Soft Outer Aura Halo Ring (Blooms when Vine Beam Reaches Node) */}
         <span
           data-vine-halo
-          className="pointer-events-none absolute inset-0 rounded-full border border-emerald-300/25 bg-emerald-400/[0.08] shadow-[0_0_22px_rgba(52,211,153,0.42)] will-change-[transform,opacity]"
+          className="pointer-events-none absolute inset-0 transform-gpu rounded-full border border-emerald-300/25 bg-emerald-400/[0.08] shadow-[0_0_20px_rgba(52,211,153,0.35)] will-change-[transform,opacity]"
         />
 
         {/* Crisp Luminous Inner Medallion Ring */}
         <span
           data-vine-badge
-          className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full border-[1.75px] border-[#6EE7B7] bg-[#0B261A] text-[#6EE7B7] shadow-[0_0_12px_rgba(110,231,183,0.45)] will-change-transform"
+          className="relative z-10 flex h-7 w-7 transform-gpu items-center justify-center rounded-full border-[1.75px] border-[#6EE7B7] bg-[#0B261A] text-[#6EE7B7] shadow-[0_0_10px_rgba(110,231,183,0.4)] will-change-transform"
         >
           {category === "academic" ? (
             <GraduationCap className="h-3.5 w-3.5" strokeWidth={2} />
