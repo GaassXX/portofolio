@@ -13,6 +13,7 @@ import {
 import { useActionState, useEffect, useRef, useState } from "react";
 import { submitContactAction } from "@/actions/contact";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { FormBotanicalBackplate } from "@/components/ui/BotanicalDecor";
 import { SocialBrandIcon } from "@/components/ui/SocialBrandIcon";
 import { localizeProfile } from "@/lib/i18n/translations";
 import { formatWhatsAppUrl, getGoogleMapsUrl } from "@/lib/utils";
@@ -249,8 +250,9 @@ export function ContactSectionClient({
       </div>
 
       {/* Right Column — Contact Form */}
-      <div className="lg:col-span-7">
-        <div className="moss-card rounded-3xl p-6 sm:p-8">
+      <div className="relative lg:col-span-7">
+        <FormBotanicalBackplate idPrefix="contact-page-foliage" />
+        <div className="moss-card relative z-10 rounded-3xl p-6 sm:p-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/15 pb-5">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[#4ADE80]">

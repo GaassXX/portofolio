@@ -1,9 +1,10 @@
 "use client";
 
-import { Briefcase, GraduationCap, Leaf } from "lucide-react";
+import { Briefcase, GraduationCap } from "lucide-react";
 import { useMemo, useState } from "react";
 import { StaggerReveal, TimelineProgressLine } from "@/components/motion/Reveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { VineNodeMarker } from "@/components/public/ExperienceTimeline";
 import { localizeExperience } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
 import type { Experience } from "@/types/database";
@@ -90,16 +91,7 @@ export function ExperienceFilterList({
                 key={item.id}
                 className="stagger-item moss-card relative rounded-2xl p-6"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[33px] top-6 flex h-6 w-6 items-center justify-center rounded-full border border-emerald-400/50 bg-[#0A2217] text-[#4ADE80] shadow-[0_0_14px_rgba(16,185,129,0.35)] sm:-left-[49px]"
-                >
-                  {item.category === "academic" ? (
-                    <GraduationCap className="h-3 w-3" strokeWidth={2} />
-                  ) : (
-                    <Leaf className="h-3 w-3" strokeWidth={2} />
-                  )}
-                </span>
+                <VineNodeMarker category={item.category} />
 
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                   <div>

@@ -14,7 +14,7 @@
     "instagram": "https://www.instagram.com/rizkybgass?gwpx=MWhjZjZhZGM0bmk1cQ==",
     "location": "Tangerang, Indonesia",
     "years_experience": 0,
-    "total_projects": 5,
+    "total_projects": 6,
     "availability": "Available for work",
     "skills": [
       "Laravel",
@@ -59,6 +59,42 @@
     "updated_at": "2026-12-29T16:23:55.280Z"
   },
   "projects": [
+    {
+      "id": "proj-kafe-kita-pos",
+      "title": "Kafe Kita — QR Self-Service Ordering, POS Kasir & Kitchen Display System (KDS)",
+      "slug": "kafe-kita-pos",
+      "description": "Sistem pemesanan mandiri berbasis QR Code per meja yang terintegrasi langsung dengan POS Kasir, Kitchen Display System (KDS) FIFO, dan Dashboard Admin. Dibangun dengan performa tinggi menggunakan Rust (Laravel for Rust), PostgreSQL 16, Inertia v3, React 19, TypeScript, dan Tailwind CSS v4.",
+      "problem_analysis": "Operasional kafe dan restoran sering mengalami antrean panjang di meja kasir saat pelanggan memilih menu, kesalahan pencatatan pesanan manual, risiko order fiktif jika pesanan langsung masuk dapur tanpa verifikasi bayar, serta lambatnya koordinasi status masakan antara kasir dan dapur.",
+      "solution": "Menerapkan arsitektur Self-Order, Pay-First, Kitchen-FIFO di atas backend Rust (Laravel for Rust 0.7) dan PostgreSQL 16 dengan token QR acak kriptografis 43 karakter per meja, batas pembayaran otomatis 15 menit, antrean kasir split-pane (Tunai & QRIS Manual) dengan void/refund 2 langkah, serta layar dapur KDS kontras tinggi dengan timer keterlambatan dan Wake Lock.",
+      "features": [
+        "QR Self-Ordering tanpa login (/order/{qr_token}) dengan filter kategori, catatan per item, estimasi pajak/service, dan halaman status real-time (/order/status/{status_token})",
+        "POS Kasir split-pane real-time (/kasir) dengan notifikasi suara, verifikasi Tunai (format ribuan & hitung kembalian otomatis) serta QRIS Manual",
+        "Kontrol stok cepat (Menu Habis), penolakan pesanan beralasan, serta alur Void & Refund 2 langkah dengan banner peringatan 30 detik di layar dapur",
+        "Kitchen Display System (/dapur) bertema gelap kontras tinggi berurutan FIFO dengan timer keterlambatan (>10m kuning, >15m merah), progres 1 sentuhan, dan mode Always On (Wake Lock)",
+        "Dashboard Admin (/admin) lengkap untuk kelola menu & upload foto (maks. 4 MB), cetak & regenerate QR meja, konfigurasi pajak/service berbasis basis points, serta manajemen staf multi-role",
+        "Riwayat transaksi (/kasir/riwayat) dengan rekap penjualan, refund terpisah, dan total bersih (net) berbasis zona waktu WIB beserta pengujian otomatis cargo test"
+      ],
+      "tech_stack": [
+        "Rust",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Docker"
+      ],
+      "thumbnail_url": null,
+      "flowchart_url": null,
+      "erd_diagram_url": null,
+      "use_case_url": null,
+      "document_url": null,
+      "github_url": "https://github.com/GaassXX/kafe-kita-pos",
+      "demo_url": null,
+      "status": "completed",
+      "progress": 100,
+      "is_final_project": false,
+      "is_featured": true,
+      "created_at": "2026-12-30T00:00:00.000Z"
+    },
     {
       "id": "proj-finchat-mobile",
       "title": "FinChat — Smart Personal Finance & Receipt OCR App",

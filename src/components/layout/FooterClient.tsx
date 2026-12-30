@@ -8,6 +8,10 @@ import { submitContactAction } from "@/actions/contact";
 import { Reveal } from "@/components/motion/Reveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import {
+  FormBotanicalBackplate,
+  SectionLeafAccents,
+} from "@/components/ui/BotanicalDecor";
+import {
   SocialBrandIcon,
   type SocialBrand,
 } from "@/components/ui/SocialBrandIcon";
@@ -56,8 +60,9 @@ export function FooterClient({
       : availability;
 
   return (
-    <footer className="border-t border-emerald-500/15 bg-[#07150F]/90">
-      <div className="mx-auto max-w-7xl px-6 py-16">
+    <footer className="relative overflow-hidden border-t border-emerald-500/15 bg-[#07150F]/72">
+      <SectionLeafAccents variant="contact" />
+      <div className="relative mx-auto max-w-7xl px-6 py-16">
         {/* Biophilic Split Collaboration CTA + Quick Form Card (hidden on /contact to avoid duplicate forms) */}
         {!isContactPage && (
           <Reveal
@@ -143,11 +148,12 @@ export function FooterClient({
               </div>
 
               {/* Right Column: Quick Inquiry Glass Form (Name, Email, Message) */}
-              <div className="lg:col-span-5">
+              <div className="relative lg:col-span-5">
+                <FormBotanicalBackplate idPrefix="footer-form-foliage" />
                 <form
                   ref={formRef}
                   action={formAction}
-                  className="space-y-4 rounded-2xl border border-emerald-500/20 bg-[#0A1C13]/85 p-6 backdrop-blur-md"
+                  className="relative z-10 space-y-4 rounded-2xl border border-emerald-500/20 bg-[#0A1C13]/88 p-6 backdrop-blur-md"
                 >
                   <input type="hidden" name="locale" value={locale} />
                   <input

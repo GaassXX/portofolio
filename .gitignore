@@ -37,6 +37,8 @@ yarn-error.log*
 # local private notes & credentials (never commit)
 *.local.md
 ADMIN_CREDENTIALS.local.md
+PANDUAN.md
+panduan.md
 
 # vercel
 .vercel

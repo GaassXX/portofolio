@@ -1,5 +1,7 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowRight,
   GraduationCap,
@@ -8,8 +10,13 @@ import {
   MapPin,
 } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { HeroMotionScope } from "@/components/motion/Reveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import {
+  MonogramFernBackdrop,
+  SectionLeafAccents,
+} from "@/components/ui/BotanicalDecor";
 import {
   SocialBrandIcon,
   type SocialBrand,
@@ -17,6 +24,8 @@ import {
 import { localizeProfile } from "@/lib/i18n/translations";
 import { formatWhatsAppUrl, getInitials } from "@/lib/utils";
 import type { Profile } from "@/types/database";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function splitDisplayName(fullName: string): {
   firstPart: string;
@@ -61,6 +70,106 @@ export function HeroSection({ profile: rawProfile }: { profile: Profile }) {
   const { locale, t } = useLanguage();
   const profile = localizeProfile(rawProfile, locale);
 
+  const portraitTriggerRef = useRef<HTMLDivElement | null>(null);
+  const portraitEntranceRef = useRef<HTMLDivElement | null>(null);
+  const portraitStageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const triggerEl = portraitTriggerRef.current;
+    const entranceEl = portraitEntranceRef.current;
+    const stageEl = portraitStageRef.current;
+    if (!triggerEl || !entranceEl || !stageEl) return;
+
+    const prefersReduced =
+      document.documentElement.dataset.motion === "reduced";
+
+    if (prefersReduced) {
+      gsap.set([entranceEl, stageEl], { clearProps: "transform,opacity" });
+      return;
+    }
+
+    const mm = gsap.matchMedia();
+
+    // Mobile & stacked viewports (< 1024px): photo sits below intro text.
+    // Scroll-linked reversible enter (opacity 0, scale 0.9, y 40 -> opacity 1, scale 1, y 0)
+    // and smooth exit when scrolling past (opacity 0, scale 0.92, y -30).
+    mm.add("(max-width: 1023px)", () => {
+      gsap.set(entranceEl, { clearProps: "transform,opacity" });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: triggerEl,
+          start: "top 86%",
+          end: "bottom 12%",
+          scrub: true,
+        },
+      });
+
+      tl.fromTo(
+        stageEl,
+        { opacity: 0, scale: 0.9, y: 40 },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          ease: "power2.out",
+          duration: 0.38,
+        }
+      )
+        .to(stageEl, {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          ease: "none",
+          duration: 0.26,
+        })
+        .to(stageEl, {
+          opacity: 0,
+          scale: 0.92,
+          y: -30,
+          ease: "power2.in",
+          duration: 0.36,
+        });
+    });
+
+    // Desktop (>= 1024px): photo is visible above the fold alongside intro & about,
+    // enters smoothly from (opacity 0, scale 0.9, y 40) -> (opacity 1, scale 1, y 0),
+    // and reversibly shrinks/rises/fades out (opacity 0, scale 0.92, y -30) on scroll down.
+    mm.add("(min-width: 1024px)", () => {
+      gsap.fromTo(
+        entranceEl,
+        { opacity: 0, scale: 0.9, y: 40 },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.88,
+          delay: 0.1,
+          ease: "power3.out",
+        }
+      );
+
+      gsap.fromTo(
+        stageEl,
+        { opacity: 1, scale: 1, y: 0 },
+        {
+          opacity: 0,
+          scale: 0.92,
+          y: -30,
+          ease: "none",
+          scrollTrigger: {
+            trigger: triggerEl,
+            start: "top 80px",
+            end: "bottom 14%",
+            scrub: true,
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
+  }, []);
+
   const { firstPart, lastPart } = splitDisplayName(profile.name);
   const { primary: roleLeft, secondary: roleRight } = splitRoleTagline(
     profile.tagline
@@ -103,6 +212,9 @@ export function HeroSection({ profile: rawProfile }: { profile: Profile }) {
 
   return (
     <section className="relative overflow-hidden pt-28 pb-0 sm:pt-32 lg:pt-36">
+      {/* Swaying Tropical Leaf Silhouettes in Hero Corners */}
+      <SectionLeafAccents variant="hero" />
+
       {/* Subtle Organic Center Grid */}
       <div
         aria-hidden="true"
@@ -187,83 +299,65 @@ export function HeroSection({ profile: rawProfile }: { profile: Profile }) {
           </div>
 
           {/* CENTER COLUMN (4 cols): Deep Emerald Geometric RB Monogram + Botanical Fern + Cutout Portrait */}
-          <div className="hero-center-portrait relative mx-auto flex w-full max-w-md items-end justify-center self-end lg:col-span-4">
-            <div className="relative flex h-[460px] w-full items-end justify-center lg:h-[520px]">
-              {/* Subtle Fern Leaves Behind Emerald Monogram */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 420 440"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="pointer-events-none absolute bottom-6 left-1/2 h-[410px] w-[390px] -translate-x-1/2 text-[#22C55E]/12 lg:h-[460px] lg:w-[430px]"
-              >
-                <path
-                  d="M44 330C24 294 22 252 38 214C52 248 56 288 44 330Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M66 362C34 336 18 298 22 258C48 286 64 322 66 362Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M376 320C396 284 398 242 382 204C368 238 364 278 376 320Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M354 356C386 330 402 292 398 252C372 280 356 316 354 356Z"
-                  fill="currentColor"
-                />
-              </svg>
-
-              {/* Solid Deep Forest Emerald Monogram Backdrop (#1B4D3E) */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 360 440"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="pointer-events-none absolute bottom-0 left-1/2 h-[390px] w-[330px] -translate-x-1/2 drop-shadow-[0_18px_38px_rgba(6,24,16,0.65)] lg:h-[440px] lg:w-[370px]"
-              >
-                <defs>
-                  <linearGradient
-                    id="heroEmeraldMonogram"
-                    x1="60"
-                    y1="20"
-                    x2="310"
-                    y2="440"
-                    gradientUnits="userSpaceOnUse"
-                  >
-                    <stop offset="0%" stopColor="#266B54" />
-                    <stop offset="55%" stopColor="#1B4D3E" />
-                    <stop offset="100%" stopColor="#123529" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M52 440V148C52 84 104 32 168 32H214C276 32 322 76 322 134C322 174 299 208 264 224C304 240 330 278 330 324V440H236V328C236 296 212 274 180 274H146V440H52ZM146 196H196C220 196 236 180 236 156C236 132 220 116 196 116H146V196Z"
-                  fill="url(#heroEmeraldMonogram)"
-                />
-              </svg>
-
-              {/* Full-Height Bottom-Aligned Cutout Portrait */}
-              {profile.photo_url ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={profile.photo_url}
-                  alt={profile.name}
-                  className="hero-portrait-float relative z-10 h-[460px] w-auto object-contain object-bottom lg:h-[520px]"
-                />
-              ) : (
-                <div className="hero-portrait-float relative z-10 flex h-full w-full items-center justify-center pb-10">
-                  <span className="select-none text-8xl font-extrabold tracking-tighter text-white/90 drop-shadow-[0_12px_32px_rgba(8,23,16,0.55)] lg:text-9xl">
-                    {initials}
-                  </span>
-                </div>
-              )}
-
-              {/* Natural Bottom Fade merging flush into My Skills bar */}
+          <div
+            ref={portraitTriggerRef}
+            className="relative mx-auto flex w-full max-w-md items-end justify-center self-end lg:col-span-4"
+          >
+            <div
+              ref={portraitEntranceRef}
+              className="relative flex h-[460px] w-full items-end justify-center will-change-[transform,opacity] lg:h-[520px]"
+            >
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[#081710] from-20% via-[#081710]/65 to-transparent"
-              />
+                ref={portraitStageRef}
+                className="relative flex h-full w-full origin-center items-end justify-center will-change-[transform,opacity] [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
+              >
+                {/* Multi-Pinna Swaying Fern Fronds Behind Emerald Monogram */}
+                <MonogramFernBackdrop className="absolute bottom-4 left-1/2 h-[410px] w-[390px] -translate-x-1/2 lg:h-[460px] lg:w-[430px]" />
+
+                {/* Solid Deep Forest Emerald Monogram Backdrop (#1B4D3E) */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 360 440"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="pointer-events-none absolute bottom-0 left-1/2 h-[390px] w-[330px] -translate-x-1/2 drop-shadow-[0_18px_38px_rgba(6,24,16,0.65)] lg:h-[440px] lg:w-[370px]"
+                >
+                  <defs>
+                    <linearGradient
+                      id="heroEmeraldMonogram"
+                      x1="60"
+                      y1="20"
+                      x2="310"
+                      y2="440"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop offset="0%" stopColor="#266B54" />
+                      <stop offset="55%" stopColor="#1B4D3E" />
+                      <stop offset="100%" stopColor="#123529" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M52 440V148C52 84 104 32 168 32H214C276 32 322 76 322 134C322 174 299 208 264 224C304 240 330 278 330 324V440H236V328C236 296 212 274 180 274H146V440H52ZM146 196H196C220 196 236 180 236 156C236 132 220 116 196 116H146V196Z"
+                    fill="url(#heroEmeraldMonogram)"
+                  />
+                </svg>
+
+                {/* Full-Height Bottom-Aligned Cutout Portrait */}
+                {profile.photo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={profile.photo_url}
+                    alt={profile.name}
+                    className="hero-portrait-float relative z-10 h-[460px] w-auto object-contain object-bottom lg:h-[520px]"
+                  />
+                ) : (
+                  <div className="hero-portrait-float relative z-10 flex h-full w-full items-center justify-center pb-10">
+                    <span className="select-none text-8xl font-extrabold tracking-tighter text-white/90 drop-shadow-[0_12px_32px_rgba(8,23,16,0.55)] lg:text-9xl">
+                      {initials}
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 

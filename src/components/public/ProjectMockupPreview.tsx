@@ -7,6 +7,81 @@ import type { Project } from "@/types/database";
 export function ProjectMockupPreview({ project }: { project: Project }) {
   const slug = project.slug.toLowerCase();
 
+  if (slug.includes("kafe-kita")) {
+    return (
+      <div className="relative flex h-full w-full items-end justify-center overflow-hidden bg-gradient-to-br from-[#133827] via-[#0D271B] to-[#081911] px-4 pt-5">
+        {/* Desktop POS & KDS Split View */}
+        <div className="relative z-10 h-[86%] w-[88%] rounded-t-xl border-x border-t border-emerald-400/30 bg-[#07160F] p-2.5 shadow-2xl">
+          <div className="flex items-center justify-between border-b border-emerald-500/15 pb-1.5">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#4ADE80]" />
+              <span className="font-mono text-[8px] font-bold text-[#ECFDF5]">
+                Kafe Kita · POS &amp; KDS FIFO
+              </span>
+            </div>
+            <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[7px] text-[#4ADE80]">
+              Rust + React
+            </span>
+          </div>
+
+          <div className="mt-2 grid grid-cols-2 gap-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[#0C2419] p-1.5">
+              <div className="flex items-center justify-between text-[6px]">
+                <span className="font-mono font-bold text-[#4ADE80]">
+                  MEJA #T05 · A-012
+                </span>
+                <span className="rounded bg-emerald-500/20 px-1 text-[#4ADE80]">
+                  DIMASAK
+                </span>
+              </div>
+              <p className="mt-1 text-[6.5px] text-[#ECFDF5]">
+                2x Es Kopi Susu Gula Aren
+              </p>
+              <p className="text-[6px] text-[#A7C4B5]">1x Croissant · Less ice</p>
+            </div>
+            <div className="rounded-lg border border-emerald-500/20 bg-[#0C2419] p-1.5">
+              <div className="flex items-center justify-between text-[6px]">
+                <span className="font-mono font-bold text-amber-300">
+                  MEJA #T02 · A-013
+                </span>
+                <span className="rounded bg-amber-400/20 px-1 text-amber-300">
+                  BARU
+                </span>
+              </div>
+              <p className="mt-1 text-[6.5px] text-[#ECFDF5]">
+                1x Matcha Latte Oat
+              </p>
+              <p className="text-[6px] text-[#A7C4B5]">QRIS Verified · WIB</p>
+            </div>
+          </div>
+
+          <div className="mt-2 flex items-center justify-between rounded bg-[#0C2419]/80 px-2 py-1 font-mono text-[6.5px]">
+            <span className="text-[#A7C4B5]">Pay-First · Wake Lock KDS</span>
+            <span className="text-[#4ADE80]">Live Sync</span>
+          </div>
+        </div>
+
+        {/* Overlapping Mobile QR Self-Order Card */}
+        <div className="absolute bottom-0 right-3.5 z-20 flex h-[64%] w-[78px] flex-col justify-between rounded-t-xl border-x-2 border-t-2 border-emerald-400/40 bg-[#0A1E15] p-2 shadow-2xl">
+          <div>
+            <p className="text-[6.5px] font-bold text-[#4ADE80]">QR Order</p>
+            <p className="mt-0.5 font-mono text-[10px] font-extrabold text-white">
+              A-012
+            </p>
+            <p className="text-[5.5px] text-[#A7C4B5]">Bayar dalam 14:20</p>
+          </div>
+          <span className="rounded bg-[#10B981] py-0.5 text-center text-[6px] font-bold text-[#05180F]">
+            Self-Order
+          </span>
+        </div>
+
+        <span className="absolute bottom-2.5 left-3 z-20 rounded-md border border-emerald-400/25 bg-[#081710]/85 px-2.5 py-0.5 text-[10px] font-semibold text-[#ECFDF5] backdrop-blur-md">
+          Kafe Kita POS
+        </span>
+      </div>
+    );
+  }
+
   if (slug.includes("finchat")) {
     return (
       <div className="relative flex h-full w-full items-end justify-center gap-3 overflow-hidden bg-gradient-to-br from-[#133827] via-[#0E2A1D] to-[#081911] px-4 pt-4">

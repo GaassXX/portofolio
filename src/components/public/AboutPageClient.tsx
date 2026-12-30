@@ -18,6 +18,7 @@ import {
 } from "@/components/motion/Reveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { SkillIcon } from "@/components/public/SkillIcon";
+import { SectionLeafAccents } from "@/components/ui/BotanicalDecor";
 import { localizeProfile } from "@/lib/i18n/translations";
 import type { Profile } from "@/types/database";
 
@@ -39,8 +40,9 @@ export function AboutPageClient({ profile: rawProfile }: { profile: Profile }) {
     .filter(Boolean);
 
   return (
-    <div className="pt-32 pb-24 lg:pt-36">
-      <div className="mx-auto max-w-7xl px-6">
+    <div className="relative overflow-hidden pt-32 pb-24 lg:pt-36">
+      <SectionLeafAccents variant="monstera-fern" />
+      <div className="relative mx-auto max-w-7xl px-6">
         {/* Header + Origin Route Pill */}
         <HeroMotionScope className="border-b border-emerald-500/15 pb-10">
           <div className="hero-left-stagger mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-500/25 bg-[#0F291E]/85 px-4 py-1.5 text-xs font-semibold text-emerald-200">

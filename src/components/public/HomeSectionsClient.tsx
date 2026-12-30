@@ -6,6 +6,7 @@ import { Reveal, StaggerReveal } from "@/components/motion/Reveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ExperienceTimeline } from "@/components/public/ExperienceTimeline";
 import { ProjectCard } from "@/components/public/ProjectCard";
+import { SectionLeafAccents } from "@/components/ui/BotanicalDecor";
 import type { Experience, Project } from "@/types/database";
 
 export function HomeSectionsClient({
@@ -21,8 +22,9 @@ export function HomeSectionsClient({
   return (
     <>
       {/* My Projects Section — Max 3 stacked downward on mobile, 3 columns on desktop */}
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="relative overflow-hidden py-20 lg:py-24">
+        <SectionLeafAccents variant="monstera-fern" />
+        <div className="relative mx-auto max-w-7xl px-6">
           <Reveal className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-[#0F291E]/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#4ADE80]">
@@ -68,8 +70,9 @@ export function HomeSectionsClient({
       </section>
 
       {/* Experience & Education Section */}
-      <section className="border-t border-emerald-500/15 py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="relative overflow-hidden border-t border-emerald-500/15 py-20 lg:py-24">
+        <SectionLeafAccents variant="fern-monstera" />
+        <div className="relative mx-auto max-w-7xl px-6">
           <Reveal className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <div className="mb-2.5 flex items-center gap-2">

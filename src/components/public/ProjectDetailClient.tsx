@@ -20,6 +20,7 @@ import {
 } from "@/components/public/DiagramLightbox";
 import { ProjectMockupPreview } from "@/components/public/ProjectMockupPreview";
 import { SkillIcon } from "@/components/public/SkillIcon";
+import { SectionLeafAccents } from "@/components/ui/BotanicalDecor";
 import {
   formatLocalizedDate,
   localizeProject,
@@ -83,8 +84,9 @@ export function ProjectDetailClient({
   );
 
   return (
-    <article className="pt-32 pb-24 lg:pt-36">
-      <div className="mx-auto max-w-5xl px-6">
+    <article className="relative overflow-hidden pt-32 pb-24 lg:pt-36">
+      <SectionLeafAccents variant="fern-monstera" />
+      <div className="relative mx-auto max-w-5xl px-6">
         <Link
           href="/projects"
           className="inline-flex touch-manipulation items-center gap-2 rounded-full border border-emerald-500/20 bg-[#0C2117]/85 px-4 py-2 text-xs font-semibold text-[#A7C4B5] transition-transform duration-150 hover:border-emerald-400/50 hover:text-white active:scale-[0.96]"

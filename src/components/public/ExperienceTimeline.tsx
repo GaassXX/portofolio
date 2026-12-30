@@ -4,7 +4,51 @@ import { Briefcase, GraduationCap, Leaf } from "lucide-react";
 import { Reveal, TimelineProgressLine } from "@/components/motion/Reveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { localizeExperience } from "@/lib/i18n/translations";
-import type { Experience } from "@/types/database";
+import type { Experience, ExperienceCategory } from "@/types/database";
+
+/**
+ * Double-ring glowing botanical medallion node (`Work` / `Academic`) centered on the x=22 vine stem,
+ * paired with a subtle left card pointer notch matching the reference video.
+ */
+export function VineNodeMarker({ category }: { category: ExperienceCategory }) {
+  return (
+    <>
+      {/* Double-Ring Glowing Emerald Medallion Centered on the Lush S-Curve Vine (SVG x = 56px) */}
+      <span
+        data-vine-node
+        aria-hidden="true"
+        className="absolute -left-[45px] top-5 flex h-10 w-10 items-center justify-center sm:-left-[45px]"
+      >
+        {/* Soft Outer Aura Halo Ring (Blooms when Vine Beam Reaches Node) */}
+        <span
+          data-vine-halo
+          className="pointer-events-none absolute inset-0 rounded-full border border-emerald-300/25 bg-emerald-400/[0.08] shadow-[0_0_22px_rgba(52,211,153,0.42)] will-change-[transform,opacity]"
+        />
+
+        {/* Crisp Luminous Inner Medallion Ring */}
+        <span
+          data-vine-badge
+          className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full border-[1.75px] border-[#6EE7B7] bg-[#0B261A] text-[#6EE7B7] shadow-[0_0_12px_rgba(110,231,183,0.45)] will-change-transform"
+        >
+          {category === "academic" ? (
+            <GraduationCap className="h-3.5 w-3.5" strokeWidth={2} />
+          ) : (
+            <Leaf
+              className="h-3.5 w-3.5 fill-[#4ADE80]/30"
+              strokeWidth={2}
+            />
+          )}
+        </span>
+      </span>
+
+      {/* Subtle Diamond Pointer Notch on Card Left Edge Facing the Medallion */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[6px] top-[34px] h-3 w-3 rotate-45 border-b border-l border-emerald-500/25 bg-[#0E281C]"
+      />
+    </>
+  );
+}
 
 export function ExperienceTimeline({
   experiences,
@@ -29,17 +73,8 @@ export function ExperienceTimeline({
           return (
             <Reveal key={item.id} delay={idx * 0.05}>
               <article className="moss-card relative rounded-2xl p-6">
-                {/* Circular Emerald Botanical Leaf Node on the Vine */}
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[33px] top-6 flex h-6 w-6 items-center justify-center rounded-full border border-emerald-400/50 bg-[#0A2217] text-[#4ADE80] shadow-[0_0_14px_rgba(16,185,129,0.35)] sm:-left-[49px]"
-                >
-                  {item.category === "academic" ? (
-                    <GraduationCap className="h-3 w-3" strokeWidth={2} />
-                  ) : (
-                    <Leaf className="h-3 w-3" strokeWidth={2} />
-                  )}
-                </span>
+                {/* Circular Emerald Node + Blooming Root/Leaf Offshoots */}
+                <VineNodeMarker category={item.category} />
 
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                   <div>

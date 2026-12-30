@@ -18,6 +18,23 @@ export function SmoothScrollProvider({
   const progressBarRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const prefersReduced =
+      document.documentElement.dataset.motion === "reduced";
+
+    if (prefersReduced) {
+      const handleNativeScroll = () => {
+        ScrollTrigger.update();
+        if (progressBarRef.current) {
+          const maxScroll =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+          progressBarRef.current.style.transform = `scaleX(${Math.max(0, Math.min(1, progress))})`;
+        }
+      };
+      window.addEventListener("scroll", handleNativeScroll, { passive: true });
+      return () => window.removeEventListener("scroll", handleNativeScroll);
+    }
+
     const lenis = new Lenis({
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

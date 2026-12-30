@@ -116,18 +116,11 @@ export function ProjectCard({
         </div>
 
         <div className="mt-5 min-w-0 space-y-4 border-t border-emerald-500/15 pt-4">
-          {/* Glowing Emerald Progress Bar */}
-          <div>
-            <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-medium text-[#6B8F7E]">
-                {t.projects.progress}
-              </span>
-              <span className="font-mono font-semibold tabular-nums text-[#4ADE80]">
-                {project.progress}%
-              </span>
-            </div>
-            <ProgressBarFill percentage={project.progress} />
-          </div>
+          {/* Glowing Emerald Progress Bar with Animated Counter (matches /about SkillBarFill) */}
+          <ProgressBarFill
+            percentage={project.progress}
+            label={t.projects.progress}
+          />
 
           {/* Tech Stack Tags with Colored Devicons */}
           {project.tech_stack.length > 0 && (

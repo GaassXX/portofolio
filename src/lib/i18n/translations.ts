@@ -421,6 +421,23 @@ const PROJECT_CONTENT_EN: Record<
     features: string[];
   }
 > = {
+  "kafe-kita-pos": {
+    title: "Kafe Kita — QR Self-Service Ordering, POS Cashier & Kitchen Display System (KDS)",
+    description:
+      "A per-table QR Code self-service ordering system seamlessly integrated with a Cashier POS, FIFO Kitchen Display System (KDS), and Admin Dashboard. Engineered for high performance using Rust (Laravel for Rust), PostgreSQL 16, Inertia v3, React 19, TypeScript, and Tailwind CSS v4.",
+    problem_analysis:
+      "Cafes and restaurants frequently face long cashier queues while customers browse menus, manual order recording mistakes, fake-order risks when tickets reach the kitchen before payment, and slow order-status coordination between the cashier counter and kitchen staff.",
+    solution:
+      "Implemented a Self-Order, Pay-First, Kitchen-FIFO architecture powered by Rust (Laravel for Rust 0.7) and PostgreSQL 16 featuring cryptographically random 43-character per-table QR tokens, automatic 15-minute unpaid order expiration, split-pane Cashier POS (Cash & Manual QRIS) with 2-step void/refund, and a high-contrast KDS with delay timers and Wake Lock.",
+    features: [
+      "Login-free QR Self-Ordering (/order/{qr_token}) with category filtering, per-item notes, tax/service estimation, and real-time order tracking (/order/status/{status_token})",
+      "Real-time split-pane Cashier POS (/kasir) with audio alerts, Cash payment verification (auto thousand formatting & instant change), and Manual QRIS confirmation",
+      "Quick out-of-stock toggle, mandatory rejection reasons, and 2-step Void & Refund workflow broadcasting a 30-second red alert banner & sound to the kitchen",
+      "High-contrast dark Kitchen Display System (/dapur) ordered FIFO with live delay timers (>10m yellow, >15m red), 1-tap status progression, and Always On (Wake Lock)",
+      "Full Admin Dashboard (/admin) for menu & photo uploads (up to 4 MB), single/bulk QR printing & token regeneration, integer basis-points tax/service settings, and multi-role staff management",
+      "Sales history (/kasir/riwayat) with separate refund tracking and net revenue reporting in WIB timezone backed by automated Rust `cargo test` suites",
+    ],
+  },
   "finchat-smart-finance-mobile": {
     title: "FinChat — Smart Personal Finance & Receipt OCR App",
     description:
