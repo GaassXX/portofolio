@@ -3,7 +3,7 @@
 import { ArrowRight, Leaf, Loader2, Mail } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { submitContactAction } from "@/actions/contact";
 import { Reveal } from "@/components/motion/Reveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -41,11 +41,19 @@ export function FooterClient({
 }) {
   const pathname = usePathname();
   const { locale, t } = useLanguage();
+  const [currentYear, setCurrentYear] = useState(year);
   const [state, formAction, isPending] = useActionState(
     submitContactAction,
     null
   );
   const formRef = useRef<HTMLFormElement | null>(null);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
+
+  const copyrightYears =
+    currentYear > 2026 ? `2026–${currentYear}` : "2026";
 
   useEffect(() => {
     if (state?.success) {
@@ -314,7 +322,7 @@ export function FooterClient({
           </div>
 
           <p className="text-xs text-[#6B8F7E]">
-            &copy; {year} {name}. {t.footer.rightsReserved}
+            &copy; {copyrightYears} {name}. {t.footer.rightsReserved}
           </p>
         </div>
 
