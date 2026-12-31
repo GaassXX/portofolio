@@ -321,6 +321,39 @@
       "created_at": "2024-05-01T00:00:00.000Z"
     }
   ],
-  "certificates": [],
+  "certificates": [
+    {
+      "id": "cert-huawei-hcia-datacom-v1",
+      "title": "HCIA-Datacom V1.0 Course",
+      "issuer": "Huawei ICT Academy",
+      "date": "29 Okt 2026",
+      "image": "/uploads/certificates/huawei-hcia-datacom-v1.jpg",
+      "category": "Networking"
+    },
+    {
+      "id": "cert-huawei-hcia-ai-solution-v1",
+      "title": "HCIA-AI Solution V1.0 Course",
+      "issuer": "Huawei ICT Academy",
+      "date": "22 Okt 2026",
+      "image": "/uploads/certificates/huawei-hcia-ai-solution-v1.jpg",
+      "category": "Artificial Intelligence"
+    },
+    {
+      "id": "cert-huawei-hcia-ai-v4",
+      "title": "HCIA-AI V4.0 Course",
+      "issuer": "Huawei ICT Academy",
+      "date": "18 Okt 2026",
+      "image": "/uploads/certificates/huawei-hcia-ai-v4.jpg",
+      "category": "Artificial Intelligence"
+    },
+    {
+      "id": "cert-ueu-juara-1-project-festival-pas-2026",
+      "title": "Juara 1 Project Festival PAS (RPL, PBO & Basis Data)",
+      "issuer": "Universitas Esa Unggul",
+      "date": "Jan 2026",
+      "image": "/uploads/certificates/ueu-juara-1-project-festival-pas-2026.jpg",
+      "category": "Achievement"
+    }
+  ],
   "contacts": []
 }

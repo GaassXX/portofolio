@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Reveal } from "@/components/motion/Reveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ProjectCard } from "@/components/public/ProjectCard";
@@ -700,74 +701,73 @@ export function PortfolioSection({
         )}
       </div>
 
-      {/* Certificate Lightbox Modal */}
-      {lightboxCert && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxCert.title}
-          className="fixed inset-0 z-[80] flex flex-col bg-[#081710]/95 backdrop-blur-md"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 bg-[#0C2117]/90 px-5 py-4 sm:px-6">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="truncate text-sm font-bold text-[#F4FBF7] sm:text-base">
-                  {lightboxCert.title}
-                </h3>
-                {lightboxCert.category && (
-                  <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#4ADE80]">
-                    {lightboxCert.category}
-                  </span>
-                )}
-              </div>
-              <p className="mt-0.5 text-xs text-[#A7C4B5]">
-                {lightboxCert.issuer} &bull; {lightboxCert.date}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2.5">
-              {lightboxCert.credentialUrl && (
-                <a
-                  href={lightboxCert.credentialUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#10B981] to-[#22C55E] px-4 py-1.5 text-xs font-semibold text-[#051B11] transition-opacity hover:opacity-90"
-                >
-                  <span>{viewCredentialLabel}</span>
-                  <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
-                </a>
-              )}
-              <button
-                type="button"
-                aria-label={isId ? "Tutup pratinjau" : "Close lightbox"}
-                onClick={() => setLightboxCert(null)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-emerald-500/25 bg-[#081710] px-3.5 font-mono text-xs text-[#F4FBF7] transition-colors hover:border-emerald-400/50"
-              >
-                <X className="h-4 w-4" strokeWidth={1.75} />
-                <span>ESC</span>
-              </button>
-            </div>
-          </div>
-
+      {/* Certificate Lightbox Modal rendered via React Portal to escape section stacking context */}
+      {lightboxCert &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="flex-1 overflow-auto p-5 sm:p-8"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) {
-                setLightboxCert(null);
-              }
-            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxCert.title}
+            onClick={() => setLightboxCert(null)}
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
           >
-            <div className="flex min-h-full items-center justify-center">
+            {/* Fixed Top-Right Close Button */}
+            <button
+              type="button"
+              aria-label={isId ? "Tutup pratinjau" : "Close lightbox"}
+              title={isId ? "Tutup (ESC)" : "Close (ESC)"}
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxCert(null);
+              }}
+              className="fixed top-5 right-5 z-[10000] inline-flex touch-manipulation items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-950/90 p-2.5 text-white shadow-xl transition-colors hover:bg-emerald-800 active:scale-95"
+            >
+              <X className="h-5 w-5" strokeWidth={2.2} />
+            </button>
+
+            {/* Centered Certificate Container */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[94vh] max-w-[94vw] flex-col items-center gap-3"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={lightboxCert.image}
                 alt={lightboxCert.title}
-                className="max-h-[80vh] max-w-full rounded-2xl border border-emerald-500/25 bg-[#0C2117] object-contain shadow-2xl shadow-black/60"
+                className="max-h-[85vh] max-w-[92vw] rounded-xl object-contain shadow-2xl"
               />
+
+              {/* Compact Info & Credential Bar */}
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full border border-emerald-500/25 bg-[#0C2117]/90 px-4 py-2 text-center backdrop-blur-md">
+                <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
+                  <span className="font-semibold text-[#F4FBF7]">
+                    {lightboxCert.title}
+                  </span>
+                  <span className="text-[#6B8F7E]">&bull;</span>
+                  <span className="text-[#A7C4B5]">{lightboxCert.issuer}</span>
+                  <span className="text-[#6B8F7E]">&bull;</span>
+                  <span className="font-mono text-[#4ADE80]">
+                    {lightboxCert.date}
+                  </span>
+                </div>
+
+                {lightboxCert.credentialUrl && (
+                  <a
+                    href={lightboxCert.credentialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#10B981] to-[#22C55E] px-3.5 py-1 text-xs font-semibold text-[#051B11] transition-opacity hover:opacity-90"
+                  >
+                    <span>{viewCredentialLabel}</span>
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 
