@@ -5,6 +5,8 @@ import {
   ArrowUpRight,
   Award,
   Calendar,
+  ChevronDown,
+  ChevronUp,
   ExternalLink,
   FolderKanban,
   Globe,
@@ -50,6 +52,7 @@ export function PortfolioSection({
   const [activeTab, setActiveTab] = useState<PortfolioTab>("projects");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [query, setQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const [lightboxCert, setLightboxCert] = useState<Certificate | null>(null);
 
   useEffect(() => {
@@ -97,37 +100,72 @@ export function PortfolioSection({
     });
   }, [certificates, normalizedQuery]);
 
+  const MOBILE_LIMIT = 3;
+  const DESKTOP_LIMIT = 6;
+  const isSearching = normalizedQuery.length > 0;
+  const isExpanded = showAll || isSearching;
+
+  const visibleProjects = isExpanded
+    ? filteredProjects
+    : filteredProjects.slice(0, DESKTOP_LIMIT);
+
+  const visibleCertificates = isExpanded
+    ? filteredCertificates
+    : filteredCertificates.slice(0, DESKTOP_LIMIT);
+
+  const activeTotal =
+    activeTab === "projects"
+      ? filteredProjects.length
+      : filteredCertificates.length;
+  const remainingMobile = Math.max(0, activeTotal - MOBILE_LIMIT);
+  const remainingDesktop = Math.max(0, activeTotal - DESKTOP_LIMIT);
+  const showExpandControl = !isSearching && activeTotal > MOBILE_LIMIT;
+
+  const searchPlaceholder =
+    activeTab === "projects"
+      ? isId
+        ? "Cari proyek..."
+        : "Search projects..."
+      : isId
+        ? "Cari sertifikat..."
+        : "Search certificates...";
+
+  const gridViewLabel = isId ? "Tampilan Grid" : "Grid view";
+  const listViewLabel = isId ? "Tampilan Daftar" : "List view";
+  const viewCredentialLabel = isId ? "Lihat Kredensial" : "View Credential";
+
   const tabs: Array<{
     key: PortfolioTab;
     label: string;
     count: number;
     icon: typeof FolderKanban;
   }> = [
-    {
-      key: "projects",
-      label: "Projects",
-      count: projects.length,
-      icon: FolderKanban,
-    },
-    {
-      key: "certificates",
-      label: "Certificates",
-      count: certificates.length,
-      icon: Award,
-    },
-  ];
+      {
+        key: "projects",
+        label: isId ? "Proyek" : "Projects",
+        count: projects.length,
+        icon: FolderKanban,
+      },
+      {
+        key: "certificates",
+        label: isId ? "Sertifikat" : "Certificates",
+        count: certificates.length,
+        icon: Award,
+      },
+    ];
 
   const sectionContent = (
-    <div className="relative mx-auto max-w-7xl px-6">
+    <div className="relative z-10 mx-auto max-w-7xl px-6">
       {/* Header */}
-      <Reveal className="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
+      <Reveal className="relative z-10 mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="relative z-10">
           <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-[#0F291E]/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#4ADE80]">
             <Leaf className="h-3.5 w-3.5 text-[#4ADE80]" strokeWidth={2} />
             <span>{t.home.projectsEyebrow}</span>
           </div>
           <h2 className="text-3xl font-extrabold tracking-tight text-[#F4FBF7] sm:text-4xl lg:text-[2.6rem]">
-            Portfolio<span className="text-[#4ADE80]">.</span>
+            {isId ? "Portofolio" : "Portfolio"}
+            <span className="text-[#4ADE80]">.</span>
           </h2>
           <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#A7C4B5]">
             {t.home.projectsSubtitle}
@@ -153,7 +191,7 @@ export function PortfolioSection({
         {/* Left: 2 Tabs Only (Projects & Certificates) with Item Count Badges */}
         <div
           role="tablist"
-          aria-label="Portfolio sections"
+          aria-label={isId ? "Bagian portofolio" : "Portfolio sections"}
           className="flex flex-wrap items-center gap-2"
         >
           {tabs.map((tab) => {
@@ -165,7 +203,10 @@ export function PortfolioSection({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveTab(tab.key)}
+                onClick={() => {
+                  setActiveTab(tab.key);
+                  setShowAll(false);
+                }}
                 className={cn(
                   "inline-flex touch-manipulation items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all duration-200 active:scale-[0.97]",
                   active
@@ -201,8 +242,8 @@ export function PortfolioSection({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search work..."
-              aria-label="Search work"
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
               className="w-full rounded-xl border border-emerald-500/20 bg-[#081710]/85 py-2 pl-10 pr-9 text-sm text-[#F4FBF7] placeholder:text-[#6B8F7E] transition-colors focus:border-[#34D399] focus:outline-none"
             />
             {query && (
@@ -219,12 +260,13 @@ export function PortfolioSection({
 
           <div
             role="group"
-            aria-label="Layout view"
+            aria-label={isId ? "Tampilan tata letak" : "Layout view"}
             className="inline-flex shrink-0 items-center rounded-xl border border-emerald-500/20 bg-[#081710]/85 p-1"
           >
             <button
               type="button"
-              aria-label="Grid view"
+              aria-label={gridViewLabel}
+              title={gridViewLabel}
               aria-pressed={viewMode === "grid"}
               onClick={() => setViewMode("grid")}
               className={cn(
@@ -238,7 +280,8 @@ export function PortfolioSection({
             </button>
             <button
               type="button"
-              aria-label="List view"
+              aria-label={listViewLabel}
+              title={listViewLabel}
               aria-pressed={viewMode === "list"}
               onClick={() => setViewMode("list")}
               className={cn(
@@ -264,7 +307,11 @@ export function PortfolioSection({
           filteredProjects.length === 0 ? (
             <div className="moss-card rounded-2xl p-12 text-center">
               <p className="text-sm font-semibold text-[#F4FBF7]">
-                {t.projects.emptyTitle}
+                {isSearching
+                  ? isId
+                    ? "Tidak ada hasil yang ditemukan."
+                    : "No results found."
+                  : t.projects.emptyTitle}
               </p>
               <p className="mt-1.5 text-sm text-[#A7C4B5]">
                 {t.projects.emptyDescription}
@@ -281,25 +328,34 @@ export function PortfolioSection({
             </div>
           ) : viewMode === "grid" ? (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filteredProjects.map((project, index) => (
-                <div key={project.id} className="h-full">
+              {visibleProjects.map((project, index) => (
+                <div
+                  key={project.id}
+                  className={cn(
+                    "h-full",
+                    !isExpanded && index >= MOBILE_LIMIT && "hidden md:block"
+                  )}
+                >
                   <ProjectCard
                     project={project}
                     index={index}
-                    total={filteredProjects.length}
+                    total={visibleProjects.length}
                   />
                 </div>
               ))}
             </div>
           ) : (
             <div className="space-y-4">
-              {filteredProjects.map((rawProject) => {
+              {visibleProjects.map((rawProject, index) => {
                 const project = localizeProject(rawProject, locale);
                 return (
-                  <article
+                  <div
                     key={project.id}
-                    className="moss-card group flex flex-col overflow-hidden rounded-2xl md:flex-row"
+                    className={cn(
+                      !isExpanded && index >= MOBILE_LIMIT && "hidden md:block"
+                    )}
                   >
+                    <article className="moss-card group flex flex-col overflow-hidden rounded-2xl md:flex-row">
                     <Link
                       href={`/projects/${project.slug}`}
                       className="relative aspect-video w-full shrink-0 overflow-hidden border-b border-emerald-500/15 bg-[#0A1E15] md:w-72 md:border-r md:border-b-0"
@@ -400,6 +456,7 @@ export function PortfolioSection({
                       </div>
                     </div>
                   </article>
+                  </div>
                 );
               })}
             </div>
@@ -415,8 +472,8 @@ export function PortfolioSection({
                   ? "Belum ada sertifikat yang ditambahkan"
                   : "No certificates added yet"
                 : isId
-                  ? "Sertifikat tidak ditemukan"
-                  : "No matching certificates found"}
+                  ? "Tidak ada hasil yang ditemukan."
+                  : "No results found."}
             </p>
             <p className="mt-1.5 text-sm text-[#A7C4B5]">
               {certificates.length === 0
@@ -439,11 +496,15 @@ export function PortfolioSection({
           </div>
         ) : viewMode === "grid" ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredCertificates.map((cert) => (
-              <article
+            {visibleCertificates.map((cert, index) => (
+              <div
                 key={cert.id}
-                className="moss-card group flex h-full flex-col overflow-hidden rounded-2xl"
+                className={cn(
+                  "h-full",
+                  !isExpanded && index >= MOBILE_LIMIT && "hidden md:block"
+                )}
               >
+                <article className="moss-card group flex h-full flex-col overflow-hidden rounded-2xl">
                 <button
                   type="button"
                   onClick={() => setLightboxCert(cert)}
@@ -473,7 +534,7 @@ export function PortfolioSection({
                       ) : (
                         <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#4ADE80]">
                           <Award className="h-3 w-3" />
-                          <span>Certificate</span>
+                          <span>{isId ? "Sertifikat" : "Certificate"}</span>
                         </span>
                       )}
 
@@ -508,22 +569,26 @@ export function PortfolioSection({
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-[#081710]/85 px-3 py-1 text-[11px] font-semibold text-[#D1FAE5] transition-colors hover:border-emerald-400/50 hover:text-white"
                       >
-                        <span>View Credential</span>
+                        <span>{viewCredentialLabel}</span>
                         <ExternalLink className="h-3 w-3 text-[#4ADE80]" />
                       </a>
                     )}
                   </div>
                 </div>
               </article>
+              </div>
             ))}
           </div>
         ) : (
           <div className="space-y-4">
-            {filteredCertificates.map((cert) => (
-              <article
+            {visibleCertificates.map((cert, index) => (
+              <div
                 key={cert.id}
-                className="moss-card group flex flex-col overflow-hidden rounded-2xl sm:flex-row"
+                className={cn(
+                  !isExpanded && index >= MOBILE_LIMIT && "hidden md:block"
+                )}
               >
+                <article className="moss-card group flex flex-col overflow-hidden rounded-2xl sm:flex-row">
                 <button
                   type="button"
                   onClick={() => setLightboxCert(cert)}
@@ -576,14 +641,61 @@ export function PortfolioSection({
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-[#081710]/85 px-3.5 py-1.5 text-xs font-semibold text-[#D1FAE5] transition-colors hover:border-emerald-400/50 hover:text-white"
                       >
-                        <span>View Credential</span>
+                        <span>{viewCredentialLabel}</span>
                         <ExternalLink className="h-3.5 w-3.5 text-[#4ADE80]" />
                       </a>
                     )}
                   </div>
                 </div>
               </article>
+              </div>
             ))}
+          </div>
+        )}
+
+        {/* Responsive Show All / Show Less Pill Button */}
+        {showExpandControl && (
+          <div
+            className={cn(
+              "mt-8 flex justify-center",
+              activeTotal <= DESKTOP_LIMIT && "md:hidden"
+            )}
+          >
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="group inline-flex touch-manipulation items-center gap-2 rounded-full border border-emerald-500/25 bg-[#0C2117]/85 px-6 py-2.5 text-xs font-semibold text-[#ECFDF5] transition-all duration-200 hover:border-emerald-400/55 hover:bg-emerald-500/15 active:scale-[0.97]"
+            >
+              {showAll ? (
+                <>
+                  <span>
+                    {isId ? "Tampilkan Lebih Sedikit" : "Show Less"}
+                  </span>
+                  <ChevronUp
+                    className="h-4 w-4 text-[#4ADE80] transition-transform duration-200 group-hover:-translate-y-0.5"
+                    strokeWidth={2}
+                  />
+                </>
+              ) : (
+                <>
+                  <span>
+                    {isId ? "Lihat Semua" : "Show All"}{" "}
+                    <span className="font-mono text-[#4ADE80] md:hidden">
+                      (+{remainingMobile})
+                    </span>
+                    {remainingDesktop > 0 && (
+                      <span className="hidden font-mono text-[#4ADE80] md:inline">
+                        (+{remainingDesktop})
+                      </span>
+                    )}
+                  </span>
+                  <ChevronDown
+                    className="h-4 w-4 text-[#4ADE80] transition-transform duration-200 group-hover:translate-y-0.5"
+                    strokeWidth={2}
+                  />
+                </>
+              )}
+            </button>
           </div>
         )}
       </div>
@@ -621,13 +733,13 @@ export function PortfolioSection({
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#10B981] to-[#22C55E] px-4 py-1.5 text-xs font-semibold text-[#051B11] transition-opacity hover:opacity-90"
                 >
-                  <span>View Credential</span>
+                  <span>{viewCredentialLabel}</span>
                   <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
                 </a>
               )}
               <button
                 type="button"
-                aria-label="Close lightbox"
+                aria-label={isId ? "Tutup pratinjau" : "Close lightbox"}
                 onClick={() => setLightboxCert(null)}
                 className="inline-flex h-8 items-center gap-1.5 rounded-full border border-emerald-500/25 bg-[#081710] px-3.5 font-mono text-xs text-[#F4FBF7] transition-colors hover:border-emerald-400/50"
               >

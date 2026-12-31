@@ -434,14 +434,14 @@ export function BotanicalBackdrop() {
 }
 
 /**
- * Foreground Drifting Forest Leaves Overlay (`z-20`, `pointer-events-none`)
- * so small green leaves visibly glide and tumble in the breeze over ALL features & cards.
+ * Background Drifting Forest Leaves Overlay (`z-0`, `pointer-events-none`)
+ * so small green leaves gently glide behind text & cards without obstructing typography.
  */
 export function FloatingForestLeaves() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-20 overflow-hidden select-none [contain:strict]"
+      className="z-0 pointer-events-none fixed inset-0 overflow-hidden select-none [contain:strict]"
     >
       {FLOATING_LEAVES.map((leaf) => (
         <div
@@ -483,7 +483,7 @@ export function SectionLeafAccents({
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0 overflow-hidden select-none",
+        "z-0 pointer-events-none absolute inset-0 overflow-hidden select-none",
         className
       )}
     >

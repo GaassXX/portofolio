@@ -13,7 +13,7 @@
     "whatsapp": "https://wa.me/6285899460802",
     "instagram": "https://www.instagram.com/rizkybgass?gwpx=MWhjZjZhZGM0bmk1cQ==",
     "location": "Tangerang, Indonesia",
-    "years_experience": 0,
+    "years_experience": 1,
     "total_projects": 6,
     "availability": "Available for work",
     "skills": [
@@ -28,7 +28,8 @@
       "Docker",
       "Linux",
       "Git",
-      "Networking"
+      "Networking",
+      "google colab"
     ],
     "skill_percentages": [
       {
@@ -56,7 +57,7 @@
         "percentage": 92
       }
     ],
-    "updated_at": "2026-12-29T16:23:55.280Z"
+    "updated_at": "2026-12-31T11:55:27.452Z"
   },
   "projects": [
     {
