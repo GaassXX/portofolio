@@ -3,6 +3,7 @@ import path from "node:path";
 import bundledPortfolio from "@/data/portfolio.json";
 import { isLocalAdminAllowed } from "@/lib/admin-guard";
 import type {
+  Certificate,
   ContactMessage,
   Experience,
   Profile,
@@ -13,6 +14,7 @@ export interface PortfolioStore {
   profile: Profile;
   projects: Project[];
   experiences: Experience[];
+  certificates: Certificate[];
   contacts: ContactMessage[];
 }
 
@@ -28,6 +30,7 @@ function normalizeStore(parsed: Partial<PortfolioStore>): PortfolioStore {
     profile: parsed.profile as Profile,
     projects: Array.isArray(parsed.projects) ? parsed.projects : [],
     experiences: Array.isArray(parsed.experiences) ? parsed.experiences : [],
+    certificates: Array.isArray(parsed.certificates) ? parsed.certificates : [],
     contacts: Array.isArray(parsed.contacts) ? parsed.contacts : [],
   };
 }

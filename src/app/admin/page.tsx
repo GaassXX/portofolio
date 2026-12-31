@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  Award,
   Briefcase,
   CheckCircle2,
   FolderKanban,
@@ -30,6 +31,12 @@ async function DashboardContent() {
       icon: FolderKanban,
     },
     {
+      label: "Certificates",
+      value: metrics.totalCertificates,
+      href: "/admin/certificates",
+      icon: Award,
+    },
+    {
       label: "Completed Projects",
       value: metrics.completedProjects,
       href: "/admin/projects",
@@ -52,8 +59,8 @@ async function DashboardContent() {
 
   return (
     <>
-      {/* 4 Metric Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 5 Metric Cards */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {cards.map((card) => {
           const Icon = card.icon;
           return (

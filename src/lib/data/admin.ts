@@ -7,6 +7,7 @@ import {
 } from "@/lib/admin-guard";
 import { readPortfolioStore } from "@/lib/data/store";
 import type {
+  Certificate,
   ContactMessage,
   Experience,
   Profile,
@@ -71,6 +72,7 @@ export async function getAdminDashboardData() {
       completedProjects: sortedProjects.filter((p) => p.status === "completed")
         .length,
       totalExperiences: store.experiences.length,
+      totalCertificates: store.certificates.length,
       unreadMessages: sortedMessages.filter((m) => !m.is_read).length,
     },
     recentMessages: sortedMessages.slice(0, 6),
@@ -107,4 +109,10 @@ export async function getAdminMessages(): Promise<ContactMessage[]> {
   return [...store.contacts].sort((a, b) =>
     b.created_at.localeCompare(a.created_at)
   );
+}
+
+export async function getAdminCertificates(): Promise<Certificate[]> {
+  await requireAdminUser();
+  const store = await readPortfolioStore();
+  return [...store.certificates];
 }

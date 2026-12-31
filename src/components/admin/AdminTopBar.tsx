@@ -30,6 +30,12 @@ const ROUTE_META: Record<
     actionHref: "/projects",
     external: true,
   },
+  "/admin/certificates": {
+    label: "Certificates",
+    actionLabel: "Preview Portfolio",
+    actionHref: "/#portfolio",
+    external: true,
+  },
   "/admin/experiences": {
     label: "Experiences",
     actionLabel: "Preview Timeline",

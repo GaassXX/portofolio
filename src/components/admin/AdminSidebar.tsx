@@ -2,6 +2,7 @@
 
 import {
   ArrowUpRight,
+  Award,
   Briefcase,
   FolderKanban,
   LayoutDashboard,
@@ -21,6 +22,7 @@ const ADMIN_LINKS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/profile", label: "Profile & Skills", icon: User },
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
+  { href: "/admin/certificates", label: "Certificates", icon: Award },
   { href: "/admin/experiences", label: "Experiences", icon: Briefcase },
   { href: "/admin/messages", label: "Messages", icon: Mail },
 ];

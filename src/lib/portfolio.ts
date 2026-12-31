@@ -1,6 +1,11 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { readPortfolioStore } from "@/lib/data/store";
-import type { Experience, Profile, Project } from "@/types/database";
+import type {
+  Certificate,
+  Experience,
+  Profile,
+  Project,
+} from "@/types/database";
 
 export async function getProfile(): Promise<Profile> {
   "use cache";
@@ -71,4 +76,13 @@ export async function getExperiences(): Promise<Experience[]> {
     }
     return b.created_at.localeCompare(a.created_at);
   });
+}
+
+export async function getCertificates(): Promise<Certificate[]> {
+  "use cache";
+  cacheTag("portfolio", "certificates");
+  cacheLife("hours");
+
+  const store = await readPortfolioStore();
+  return [...store.certificates];
 }

@@ -317,6 +317,80 @@ export function FooterClient({
             &copy; {year} {name}. {t.footer.rightsReserved}
           </p>
         </div>
+
+        {/* Built With Tech Stack Strip */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 border-t border-emerald-500/10 pt-5 sm:justify-between">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="text-[11px] font-medium tracking-wide text-[#6B8F7E]">
+              {locale === "id" ? "Dibangun menggunakan" : "Built with"}
+            </span>
+            {[
+              {
+                name: "Next.js",
+                icon: (
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="h-3 w-3 fill-current"
+                  >
+                    <path d="M12 2a10 10 0 1 0 7.75 16.32L9.9 7.8v7.7H8.4V6.5h1.85l10.17 10.9A10 10 0 0 0 12 2Zm2.3 10.2V6.5h1.5v7.4l-1.5-1.7Z" />
+                  </svg>
+                ),
+              },
+              {
+                name: "Tailwind CSS",
+                icon: (
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="h-3 w-3 fill-current text-[#38BDF8]"
+                  >
+                    <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.47 6 12 6Zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.15 9.47 12 7 12Z" />
+                  </svg>
+                ),
+              },
+              {
+                name: "GSAP",
+                icon: (
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="h-3 w-3 fill-none stroke-[#4ADE80]"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M4 17c3.5-9 6.5-11 9-4 1.5 4.2 3.5 3.5 7-6" />
+                  </svg>
+                ),
+              },
+              {
+                name: "Vercel",
+                icon: (
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 fill-current"
+                  >
+                    <path d="M12 4 22 20H2L12 4Z" />
+                  </svg>
+                ),
+              },
+            ].map((tech) => (
+              <span
+                key={tech.name}
+                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/15 bg-[#0C2117]/65 px-2.5 py-0.5 text-[11px] font-medium text-[#A7C4B5] transition-colors hover:border-emerald-400/35 hover:text-[#ECFDF5]"
+              >
+                {tech.icon}
+                <span>{tech.name}</span>
+              </span>
+            ))}
+          </div>
+
+          <span className="hidden font-mono text-[10px] tracking-wider text-[#6B8F7E]/75 sm:inline">
+            Biophilic Forest Edition
+          </span>
+        </div>
       </div>
     </footer>
   );

@@ -2,15 +2,17 @@ import { HeroSection } from "@/components/public/HeroSection";
 import { HomeSectionsClient } from "@/components/public/HomeSectionsClient";
 import { TechMarquee } from "@/components/public/TechMarquee";
 import {
+  getAllCertificates,
   getAllExperiences,
-  getFeaturedProjects,
+  getAllProjects,
   getPublicProfile,
 } from "@/lib/data/portfolio";
 
 export default async function HomePage() {
-  const [profile, featuredProjects, experiences] = await Promise.all([
+  const [profile, projects, certificates, experiences] = await Promise.all([
     getPublicProfile(),
-    getFeaturedProjects(3),
+    getAllProjects(),
+    getAllCertificates(),
     getAllExperiences(),
   ]);
 
@@ -19,7 +21,8 @@ export default async function HomePage() {
       <HeroSection profile={profile} />
       <TechMarquee skills={profile.skills} />
       <HomeSectionsClient
-        featuredProjects={featuredProjects}
+        projects={projects}
+        certificates={certificates}
         experiences={experiences}
       />
     </>
